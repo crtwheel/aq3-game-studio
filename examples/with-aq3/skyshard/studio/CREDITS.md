@@ -18,7 +18,7 @@ The audio was generated for this project from text prompts and is not copied fro
 ## Code-built visuals
 
 - Sky dome shader, islands, lighthouse, ruined arch, pines, rocks, crystals, skiff, shards, rings, sky rays, clouds, trails, bursts, beams and light column are built from code in `src/` (the starter's geometry builder plus this game's additions). No external images, models, fonts or textures are used at runtime.
-- Key art `docs/keyart-960.png` is an AI-generated illustration (host image tool) used in documentation only, not loaded by the game.
+- Key art `docs/keyart.webp` is an AI-generated illustration (host image tool) used in documentation only, not loaded by the game.
 
 ## Third-party tools and libraries
 

@@ -1,0 +1,12 @@
+# scratch and working folders (never published)
+.work/
+.refs/
+.tmp-*/
+node_modules/
+qa/
+**/records/
+
+# editor / OS noise
+.DS_Store
+Thumbs.db
+*.log

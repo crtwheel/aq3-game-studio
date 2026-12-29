@@ -4,7 +4,7 @@ Hold the last ember through six nights of shadow creatures — flare, dash and f
 
 Built with the **AQ-3 Game Studio** skill (Canvas 2D pixel art, 480×270, scaffolded 2026-12-29 from the AQ-3 2D starter and extended).
 
-![Emberwake key art](docs/keyart.png)
+![Emberwake key art](docs/keyart.webp)
 
 ## Run it
 

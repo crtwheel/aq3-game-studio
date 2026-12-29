@@ -41,11 +41,11 @@ You are the Lantern Keeper, alone in a snowbound ring of standing stones with on
 
 | File | Shows |
 | --- | --- |
-| `docs/shot-title.png` | Title: key art, wordmark, Play |
-| `docs/shot-play.png` | A night in progress: Keeper, flare, shadows, HUD |
-| `docs/shot-hero.png` | Brute telegraph or wave banner moment |
-| `docs/shot-results.png` | Results with score, cinders, nights and best |
-| `docs/shot-narrow.png` | Narrow / touch layout at 500×693 |
+| `docs/shot-title.webp` | Title: key art, wordmark, Play |
+| `docs/shot-play.webp` | A night in progress: Keeper, flare, shadows, HUD |
+| `docs/shot-hero.webp` | Scoring moment: flare kill, cinders and floaters |
+| `docs/shot-results.webp` | Results with score, cinders, nights and best |
+| `docs/shot-narrow.webp` | Narrow / touch layout at 500×693 |
 
 ## Run it
 

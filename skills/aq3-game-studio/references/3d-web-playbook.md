@@ -219,6 +219,8 @@ Playwright: wait `window.__aq3?.ready`; screenshot title; press Enter; hold `Key
 | Textures | ≤ 1024², ≤ 8 textures, power-of-two | same | ≤ 4 textures |
 | Target | 60 fps at 1080p | 60 fps at 1080p | 60 fps on integrated GPUs |
 
+**Adaptive resolution is in the starter.** `engine.js` exports `createAdaptiveScale(renderer, tier)`; `main.js` creates it in `setupWorld`, calls `adaptive.sample(dt)` once per rendered frame before `renderer.render`, and calls `adaptive.resetForTier(tierCfg)` when the player changes quality. It moves the render scale between 0.45 and 1.0 of the tier's pixel ratio: under ~49 fps it lowers the scale by 0.12, above ~71 fps it raises it by 0.05 (24-frame samples, 1.6 s cooldown, hitches over 0.25 s ignored). The canvas is upscaled by CSS, so the DOM HUD stays crisp. `__aq3.snapshot.scale` reports the current scale. Measured on a virtual GPU at 1440×900: Skyshard went from 16 fps to 45 fps (title) / 56 fps (play) at scale 0.45; at 720×450 it runs 59–60 fps at full scale. Record the measured fps and the scale reached in QA_REPORT.md.
+
 - Preallocate `Vector3`/`Color` temporaries at module scope; never `new THREE.Vector3()` inside the frame loop.
 - Merge static geometry per island by material (one BufferGeometry carrying vertex colours) instead of dozens of meshes; use `InstancedMesh` for repeats.
 - Keep tick work bounded: wrap clouds/shards shader-free; physics is a handful of spheres plus height checks.

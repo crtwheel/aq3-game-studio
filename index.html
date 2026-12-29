@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AQ-3 Game Studio — examples</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d132b'/%3E%3Cpath d='M16 5l3.2 7.2L27 16l-7.8 3.8L16 27l-3.2-7.2L5 16l7.8-3.8z' fill='%23ffb347'/%3E%3C/svg%3E">
+<style>
+  :root { --ink:#f4ecdd; --muted:#b9b2c9; --bg:#0d0f22; --panel:#181b3a; --line:#2c3060; --gold:#ffb347; --coral:#ff8a6b; --teal:#27c2b6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background: radial-gradient(1200px 600px at 20% -10%, #2a2560 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #4a2350 0%, transparent 55%), var(--bg); line-height:1.55; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 24px 72px; }
+  header h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 5vw, 3.4rem); margin: 0 0 8px; letter-spacing: .01em; }
+  header h1 span { color: var(--gold); }
+  header p { color: var(--muted); max-width: 760px; margin: 0 0 10px; font-size: 1.05rem; }
+  .tag { display:inline-block; font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); border:1px solid var(--line); border-radius:999px; padding:4px 12px; margin-bottom:18px; }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: 1.6rem; margin: 44px 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; font-size: .95rem; }
+  .grid { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .card { background: linear-gradient(180deg, #1b1f45 0%, #151833 100%); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
+  .card img { width:100%; aspect-ratio: 16 / 10; object-fit: cover; display:block; background:#0d0f22; }
+  .card .body { padding: 16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .card h3 { margin:0; font-size:1.2rem; }
+  .badge { font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; padding:3px 8px; border-radius:6px; margin-left:8px; vertical-align:middle; }
+  .with { background: rgba(39,194,182,.16); color:#7ff0e6; border:1px solid rgba(39,194,182,.4); }
+  .without { background: rgba(255,138,107,.14); color:#ffb09b; border:1px solid rgba(255,138,107,.4); }
+  .card p { margin:0; color:var(--muted); font-size:.93rem; }
+  .actions { margin-top:auto; display:flex; gap:10px; flex-wrap:wrap; padding-top:6px; }
+  .btn { display:inline-block; text-decoration:none; font-weight:650; font-size:.92rem; padding:10px 18px; border-radius:10px; min-height:42px; }
+  .btn.primary { background: linear-gradient(180deg, #ffc56b, #ff9e5e); color:#24160a; }
+  .btn.ghost { border:1px solid var(--line); color:var(--ink); }
+  .btn:focus-visible, a:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+  .note { margin-top: 34px; padding: 18px 20px; border:1px solid var(--line); border-radius:14px; background: rgba(24,27,58,.65); color: var(--muted); font-size:.93rem; }
+  .note strong { color: var(--ink); }
+  .links { display:flex; gap:10px; flex-wrap:wrap; margin-top: 26px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: .85rem; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .wrap { padding: 32px 18px 56px; } }
+  @media (prefers-reduced-motion: no-preference) { .btn.primary:hover { filter: brightness(1.06); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="tag">AQ-3 Game Studio · local showcase</div>
+    <h1>Games built with <span>AQ-3</span> — and the same ideas without it.</h1>
+    <p>Two finished browser games built by agents using the AQ-3 Game Studio skill, next to one-pass baselines of the same concepts. Everything runs offline from this folder; no accounts, no network calls at runtime.</p>
+  </header>
+
+  <h2>With AQ-3</h2>
+  <p class="sub">Extended from the skill's starters: generated art and audio, full screen sets, studio documents, browser QA and nine gates passed with evidence.</p>
+  <div class="grid">
+    <article class="card">
+      <img src="docs/media/emberwake-title.webp" alt="Emberwake title screen with key art of the Lantern Keeper and the Last Ember">
+      <div class="body">
+        <h3>Emberwake <span class="badge with">2D · with AQ-3</span></h3>
+        <p>Hold the Last Ember through six nights of shadow creatures. Pixel-art arena survival with flare, dash, cinders and a warmth meter.</p>
+        <p>WASD move · Space flare · Shift dash · Esc pause · touch controls on narrow screens.</p>
+        <div class="actions">
+          <a class="btn primary" href="examples/with-aq3/emberwake/index.html">Play Emberwake</a>
+          <a class="btn ghost" href="examples/with-aq3/emberwake/studio/QA_REPORT.md">QA report</a>
+          <a class="btn ghost" href="examples/with-aq3/emberwake/README.md">Readme</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="docs/media/skyshard-title.webp" alt="Skyshard title screen with floating islands and a lighthouse at sunset">
+      <div class="body">
+        <h3>Skyshard <span class="badge with">3D · with AQ-3</span></h3>
+        <p>Ride a sky-skiff over a cloud sea, gather 12 sky-shards across four floating islands, thread three boost rings and light the lighthouse beacon before night falls.</p>
+        <p>A/D steer · W/S climb · Space boost · Esc pause · touch controls on narrow screens.</p>
+        <div class="actions">
+          <a class="btn primary" href="examples/with-aq3/skyshard/index.html">Play Skyshard</a>
+          <a class="btn ghost" href="examples/with-aq3/skyshard/studio/QA_REPORT.md">QA report</a>
+          <a class="btn ghost" href="examples/with-aq3/skyshard/README.md">Readme</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <h2>Without AQ-3</h2>
+  <p class="sub">Honest one-pass baselines: one HTML file each, flat code-drawn shapes, minimal screens, no generated art or music.</p>
+  <div class="grid">
+    <article class="card">
+      <img src="docs/media/baseline-emberwake.webp" alt="Emberwake baseline: flat shapes on a night snow ellipse">
+      <div class="body">
+        <h3>Emberwake baseline <span class="badge without">2D · without</span></h3>
+        <p>Same arena idea, built in one pass: a glowing circle, triangle enemies, four flat waves and synth beeps.</p>
+        <div class="actions">
+          <a class="btn primary" href="examples/without-aq3/emberwake-baseline/index.html">Play baseline</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="docs/media/baseline-skyshard.webp" alt="Skyshard baseline: flat primitive islands under a violet sky">
+      <div class="body">
+        <h3>Skyshard baseline <span class="badge without">3D · without</span></h3>
+        <p>Same collectathon idea, built in one pass: flat islands, a box glider, eight octahedra and a 60-second timer.</p>
+        <div class="actions">
+          <a class="btn primary" href="examples/without-aq3/skyshard-baseline/index.html">Play baseline</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <h2>Starters and docs</h2>
+  <p class="sub">The skill ships two starters that agents extend (<code>studio.mjs new my-game --2d</code> or <code>--3d</code>). Start here, then read the comparison and the limits.</p>
+  <div class="cards">
+    <div class="links">
+      <a class="btn ghost" href="skills/aq3-game-studio/SKILL.md">SKILL.md</a>
+      <a class="btn ghost" href="docs/with-vs-without.md">With vs without</a>
+      <a class="btn ghost" href="docs/known-limitations.md">Known limitations</a>
+      <a class="btn ghost" href="README.md">Repository readme</a>
+      <a class="btn ghost" href="examples/README.md">Examples guide</a>
+      <a class="btn ghost" href="CHANGELOG.md">Changelog</a>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Honest note.</strong> No skill can guarantee a perfect or AAA game. These examples are small, finished slices: 2–3 minute loops, one arena or one archipelago. Audio was verified by decode and trigger counts, not by ear, and full six-night / twelve-shard runs were reached through the games' QA hooks. Details: <a href="docs/known-limitations.md">docs/known-limitations.md</a>.
+  </div>
+
+  <footer>AQ-3 Game Studio · MIT (c) 2026 crt (crtwheel) · Three.js 0.170 (MIT) vendored locally · all example art, music and sound are AI-generated for this project.</footer>
+</div>
+</body>
+</html>

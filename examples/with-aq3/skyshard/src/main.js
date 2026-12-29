@@ -17,6 +17,7 @@ import {
   randomRange,
   createRenderer,
   applyTier,
+  createAdaptiveScale,
   resizeRenderer,
   createLoop,
   createGeoBuilder,
@@ -325,6 +326,7 @@ let crystalHalos = [];
 
 let tier = settings.quality;
 let tierCfg = tierConfig(tier);
+let adaptive = null;
 
 const game = {
   state: 'boot',
@@ -438,6 +440,7 @@ window.__aq3 = {
       medal: game.state === 'results' && game.won ? medalFor(game.elapsed) : null,
       falling: fall.active,
       finishing: finish.active,
+      scale: adaptive ? +adaptive.scale.toFixed(2) : 1,
     };
   },
   start() { startRun(); },
@@ -1260,6 +1263,7 @@ function setupWorld() {
 
   camera = new THREE.PerspectiveCamera(CONFIG.fovBase, 1, 0.1, 1300);
   resizeRenderer(renderer, camera);
+  adaptive = createAdaptiveScale(renderer, tierCfg);
 
   sky = createSky();
   scene.add(sky);
@@ -1341,6 +1345,7 @@ function applySettings() {
     tier = settings.quality;
     tierCfg = applyTier(renderer, tier);
     resizeRenderer(renderer, camera);
+    if (adaptive) adaptive.resetForTier(tierCfg);
     applyTierVisibility();
   }
 }
@@ -2027,6 +2032,7 @@ function renderFrame(dt) {
   bursts.update(visDt, tierCfg.burst);
   updateCamera(dt);
 
+  if (adaptive) adaptive.sample(dt);
   renderer.render(scene, camera);
 
   if (game.state === 'play' || game.state === 'pause') pushHud();

@@ -49,7 +49,7 @@ Rules: sky and fog share `#ffb08c` so there is no hard horizon edge. Shards are 
 | `fx` | Bursts, trails, beams, column | bursts 0.25–1.7 u sprites; beams 34 u | code and generated CanvasTextures (glow, clouds) | built |
 | `music_theme`, `amb_wind`, 9 SFX | Audio | 53.9 s and 9.24 s loops; 0.5–2.6 s cues | AI-generated with the host sound tool, processed with ffmpeg | in manifest |
 
-No external images are used. Key art for the README is `docs/keyart-960.png` (AI-generated, palette-matched, not loaded at runtime).
+No external images are used. Key art for the README is `docs/keyart.webp` (AI-generated, palette-matched, not loaded at runtime).
 
 ## 6. Prompt formula (host image tool)
 

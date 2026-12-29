@@ -80,6 +80,37 @@ export function applyTier(renderer, tierName) {
   return tier;
 }
 
+/**
+ * Adaptive resolution: keeps the frame rate up on slow GPUs by moving the render
+ * scale between `min` and 1.0 of the tier's pixel ratio. Feed it the real frame dt
+ * once per rendered frame; call resetForTier when the player changes quality.
+ */
+export function createAdaptiveScale(renderer, tier, { min = 0.45, max = 1.0 } = {}) {
+  let baseDpr = Math.min(window.devicePixelRatio || 1, tier.maxDpr);
+  let scale = 1, acc = 0, frames = 0, cooldown = 1.0;
+  const apply = () => renderer.setPixelRatio(baseDpr * scale);
+  return {
+    get scale() { return scale; },
+    resetForTier(nextTier) {
+      baseDpr = Math.min(window.devicePixelRatio || 1, nextTier.maxDpr);
+      scale = 1; acc = 0; frames = 0; cooldown = 1.0;
+      apply();
+    },
+    sample(dt) {
+      if (!(dt > 0) || dt > 0.25) return scale;          // ignore hitches and tab switches
+      acc += dt; frames++; cooldown -= dt;
+      if (frames < 24 || cooldown > 0) return scale;
+      const avg = acc / frames;
+      acc = 0; frames = 0;
+      let next = scale;
+      if (avg > 0.0205 && scale > min) next = Math.max(min, scale - 0.12);        // under ~42 fps: render fewer pixels
+      else if (avg < 0.014 && scale < max) next = Math.min(max, scale + 0.05);  // over ~69 fps: raise quality
+      if (next !== scale) { scale = next; apply(); cooldown = 1.6; }
+      return scale;
+    },
+  };
+}
+
 export function resizeRenderer(renderer, camera) {
   const w = Math.max(1, window.innerWidth);
   const h = Math.max(1, window.innerHeight);

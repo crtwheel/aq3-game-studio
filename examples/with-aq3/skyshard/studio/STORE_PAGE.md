@@ -41,12 +41,12 @@ You pilot a small sky-skiff over a cloud sea at golden hour. Twelve sky shards h
 
 | File | Shows |
 | --- | --- |
-| `docs/shot-title.png` | Title: live orbiting camera, SKYSHARD wordmark and menu |
-| `docs/shot-play.png` | Early run: skiff, ring, shards, HUD with hint |
-| `docs/shot-hero.png` | Lighthouse island and beacon with the open light column |
-| `docs/shot-results.png` | Results with medal and best time |
-| `docs/shot-narrow.png` | Narrow / touch layout at 500×693 |
-| `docs/keyart-960.png` | Key art (documentation only) |
+| `docs/shot-title.webp` | Title: live orbiting camera, SKYSHARD wordmark and menu |
+| `docs/shot-play.webp` | Early run: skiff, ring, shards, HUD with hint |
+| `docs/shot-hero.webp` | Sky ring, islands and shards on the flight line |
+| `docs/shot-results.webp` | Results with medal and best time |
+| `docs/shot-narrow.webp` | Narrow / touch layout at 500×693 |
+| `docs/keyart.webp` | Key art (documentation only) |
 
 Screenshots are captured by the QA pass and listed in QA_REPORT.md.
 

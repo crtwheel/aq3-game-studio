@@ -4,7 +4,7 @@ Gather the falling sky: ride a manta skiff between floating islands, thread gold
 
 Built with the **AQ-3 Game Studio** skill (Three.js 0.170 / WebGL2, scaffolded 2026-12-29) by extending the AQ-3 3D starter. This is the flagship 3D "with AQ-3" example.
 
-![Skyshard key art](docs/keyart-960.png)
+![Skyshard key art](docs/keyart.webp)
 
 ## Run it
 
