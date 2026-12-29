@@ -1,0 +1,53 @@
+name: sync-package
+
+# Imports the AQ-3 Game Studio package (skill, templates, examples, media)
+# from the archive URLs listed in .github/sync-url.txt and commits it.
+# Each URL points to a zip archive whose files sit at the archive root.
+# Archives are unpacked over the repository root; every file is plain source.
+
+on:
+  push:
+    paths:
+      - '.github/sync-url.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download archives
+        run: |
+          rm -rf /tmp/aq3 && mkdir -p /tmp/aq3
+          i=0
+          while IFS= read -r URL; do
+            URL="$(printf '%s' "$URL" | tr -d '\r\n ')"
+            [ -z "$URL" ] && continue
+            i=$((i+1))
+            echo "Fetching part $i: $URL"
+            curl -fsSL --retry 5 --retry-delay 6 --retry-all-errors -o "/tmp/part-$i.zip" "$URL"
+            unzip -qo "/tmp/part-$i.zip" -d /tmp/aq3
+          done < .github/sync-url.txt
+          echo "Parts: $i"
+          du -sh /tmp/aq3
+
+      - name: Unpack into the repository
+        run: |
+          cp -a /tmp/aq3/. .
+          find . -maxdepth 2 -not -path './.git*' | head -40
+
+      - name: Commit and push
+        run: |
+          git config user.name "crtwheel"
+          git config user.email "crtwheel@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+          else
+            git commit -m "Import AQ-3 Game Studio package [skip ci]"
+            git push
+          fi
