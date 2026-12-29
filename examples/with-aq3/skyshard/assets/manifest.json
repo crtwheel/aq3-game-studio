@@ -1,0 +1,93 @@
+{
+  "project": "Skyshard",
+  "assets": [
+    {
+      "id": "music_theme",
+      "path": "assets/audio/theme.mp3",
+      "type": "music",
+      "source": "AI-generated music (host sound tool): uplifting airy synth pads, D major pentatonic, 104 BPM; loop-seamless 1.2 s crossfade, loudness-normalised, 112 kbps",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Title and gameplay theme, 53.9 s loop; audio.js id music_theme"
+    },
+    {
+      "id": "amb_wind",
+      "path": "assets/audio/wind-loop.mp3",
+      "type": "ambience",
+      "source": "AI-generated ambience (host sound tool): high-altitude gentle wind with distant chimes; loop-seamless 0.8 s crossfade, 112 kbps",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Second loop on the music bus at 0.55 gain; lower on pause"
+    },
+    {
+      "id": "shard",
+      "path": "assets/audio/shard.mp3",
+      "type": "sfx",
+      "source": "AI-generated sound effect (host sound tool): bright crystalline chime arpeggio; loudness-normalised, 128 kbps",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Shard pickup; pitch rises with each shard collected"
+    },
+    {
+      "id": "ring",
+      "path": "assets/audio/ring.mp3",
+      "type": "sfx",
+      "source": "AI-generated sound effect (host sound tool): airy magical ring-pass swell; loudness-normalised, 128 kbps",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Sky ring passed, and the beacon-open chime at pitch 0.72"
+    },
+    {
+      "id": "boost",
+      "path": "assets/audio/boost.mp3",
+      "type": "sfx",
+      "source": "AI-generated sound effect (host sound tool): swift airy jet boost whoosh; loudness-normalised, 128 kbps",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Plays once when boost engages, not per frame"
+    },
+    {
+      "id": "fall",
+      "path": "assets/audio/fall.mp3",
+      "type": "sfx",
+      "source": "AI-generated sound effect (host sound tool): soft descending airy whoosh with a low hollow thump; loudness-normalised, 128 kbps",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Skiff drops into the cloud sea or leaves the map"
+    },
+    {
+      "id": "respawn",
+      "path": "assets/audio/respawn.mp3",
+      "type": "sfx",
+      "source": "AI-generated sound effect (host sound tool): light upward sparkle whoosh; loudness-normalised, 128 kbps",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Updraft respawn at the nearest island anchor"
+    },
+    {
+      "id": "finish",
+      "path": "assets/audio/finish.mp3",
+      "type": "sfx",
+      "source": "AI-generated sound effect (host sound tool): radiant airy victory flourish with synth chimes and pad; loudness-normalised, 128 kbps",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Beacon lit; 1.2 s beat before the results screen"
+    },
+    {
+      "id": "timeup",
+      "path": "assets/audio/timeup.mp3",
+      "type": "sfx",
+      "source": "AI-generated sound effect (host sound tool): soft wistful descending glass chimes with fading pad; loudness-normalised, 128 kbps",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Night falls: the 150-second timer reached zero"
+    },
+    {
+      "id": "ui_click",
+      "path": "assets/audio/ui-click.mp3",
+      "type": "sfx",
+      "source": "AI-generated sound effect (host sound tool): short soft wooden UI button click; loudness-normalised, 128 kbps",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Every forward button action"
+    },
+    {
+      "id": "ui_back",
+      "path": "assets/audio/ui-back.mp3",
+      "type": "sfx",
+      "source": "AI-generated sound effect (host sound tool): short soft lower-pitched UI cancel click; loudness-normalised, 128 kbps",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Back, quit and title buttons"
+    }
+  ]
+}

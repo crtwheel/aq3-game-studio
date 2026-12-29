@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1d1b3a" />
+    <meta name="description" content="{{TITLE}} — an AQ-3 3D starter game. Ride the golden hour and gather the light shards." />
+    <title>{{TITLE}} — AQ-3 3D starter</title>
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEq0lEQVR42u2bX2gcRRzHP7+5OZ+KUBDRioqKUisYqP9ocmkjaq2I9cGiL4IF8UGssYnEapp6SZO21NBGY0tELbZQlWh9sFKIUbEkMWJbCwkYa9Voq42lCILmzbtdHzKT3l3ukt37k9zu+YN92JvZmf1+f/9mbucnNau6yCJiLsfc1wIPAiuBW4BLAdf0KQex7/I38B0wABwBBk27Mn3cGUBX1c0gQKUAfwx4BoiVEVg/pAwBe4HeLNgA0FGVhisCJIElwD5gTUpb0pCgyhy4Y8BHjOXWAuuBJ4GJFIxTBOiLBNiGO4CPgStTOkbMFQRRGUrDKPIE8DBwPJUEHZXph5LAnUAfsBhIAJpgi1Vawij0U0PGMesOWiuxjF0BfGLAJ0MAPs3VDabFBmMVcAFQOqpETOMB4PKQaD6XNSQMxgPA/UBEa5EksA5YHWLwqZaQMFjXAYd0VCFAU5nl9VKKGKxNwEc6qiQGLM8IGmGWiCFgORDTWsnalCBRCQTYtYIG1uqoUJ1iGoGQ7raZYao+nvDrBgDV0vBIzz/AoqCA3x3PbaSNbUm/w03qqJLAgN+5Rc1JzqZ2x8+Qi7QWCUT039Yinkna3OF63jDZNFjW0tosvslq3e6JBEndDIVrxeMRl45KEAhwfT/hFZeOqlAaAF5xBcQF3BK6QAAI6OmK8HRD0ld/7xYgwQiCb72qeWpjwlM/7QNSoGLA/m7N+vrErO1+8QQuDR7cE+XxDf9m/V3nocyApMF06d17SZa0l+d6IawLoVDGgNIQsMAu0PDoZXR98OfCEbBQLnBfey1LR8amSThVtYzPtgyG3wXq2mpnJQXgaHz+iJDBxoPufEwUi8fS7q32U+VU1bK0+6G2oeDHgLterimYtG+2flU6CzjR9F5JLOC2luqcbdm0n8sKUuXbjuHyjwG3NleXTFuW1NHtxSNCxl58v2gWcPNLK+bsM5v2vViBle93fF0cAn5oLpyAmzat8P2MlyDoRU7vLIwIOb353bwJuPGFmoI1sHRkLC/gmfLjK/kFSvmpxX8avKEpVrZL2587/aVOLcr7h4Trn19Z9Bce3zVQ1HGtcsZ3DXizgPH4/jkt4LrGuqID/2X30QWbJ42AX1vfyUnAtQ13l8RMz3R9SbnMKWe27ptBwDXP3VOSlzj72hee+87XO8jZ9rc9B8Gr6+/Ne+Lfuj/3/cx8zCe/d7xZ0DrgqmdXz9p+7vX+grVWyjnk3LY3SrIXWLJhDRN7+sp2vGkCJnb0zMt2uFxFK3GoaALkfwLcyiZAKadSDkhmE1eLuJX8ZUS0iDNJgI7JFVkmtVLOKFDN1OnJSvlOZLGOahF32BBQSdHQYh3WIs5hYCOVc04Yo/0EcFgrcYaAk0zVClXCgemkIeAkMKRFuS7QCXxYIW5g036nSYNOBDgE9BP+qhGLrd9gjmglrmtM4glghKmamjC6gi0Eu2CwKmsBNiWcBx4iXGVzmZr/y2A8jy2bM/8KO0bjx5iqpspWOBlUrWPA/0G2wkl1cTNkzf44cDvhKJ21iusjV+lsxnbYpogJ4AHSi6eDVjqbq3g6mbEbdLMxaMvne80VlvL5GX9+/AdpN1h61QTPSwAAAABJRU5ErkJggg==" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body data-state="boot">
+    <div id="stage" role="img" aria-label="Sun Skiff playfield. Fly between the golden-hour islands and collect all eight light shards before the timer runs out.">
+      <canvas id="game" aria-hidden="true"></canvas>
+    </div>
+
+    <div id="ui">
+      <div id="hud" class="hud" aria-hidden="true" hidden>
+        <div class="hud-cluster hud-shards">
+          <span class="hud-label">Shards</span>
+          <span class="hud-value"><b id="hud-shards">0</b><span class="hud-total"> / 8</span></span>
+        </div>
+        <div class="hud-cluster hud-time">
+          <span class="hud-label">Time</span>
+          <span class="hud-value" id="hud-time">1:00</span>
+        </div>
+        <div class="hud-boost">
+          <span class="hud-label">Boost</span>
+          <div class="boost-track"><i id="hud-boost-fill"></i></div>
+        </div>
+      </div>
+
+      <button id="hud-pause" class="hud-pause" type="button" aria-label="Pause" title="Pause (Esc)" data-action="pause" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
+      </button>
+
+      <div id="touch" class="touch" hidden>
+        <div class="touch-pad" role="group" aria-label="Touch flight controls">
+          <button type="button" class="touch-btn touch-up" data-virtual="climbUp" aria-label="Climb">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="touch-btn touch-left" data-virtual="steerLeft" aria-label="Steer left">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="touch-btn touch-down" data-virtual="climbDown" aria-label="Dive">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="touch-btn touch-right" data-virtual="steerRight" aria-label="Steer right">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <button type="button" class="touch-boost" data-virtual="boost" aria-label="Boost">Boost</button>
+      </div>
+
+      <section class="screen screen-boot" data-screen="boot" aria-label="Loading">
+        <div class="boot-inner">
+          <p class="eyebrow">AQ-3 3D starter</p>
+          <div class="boot-logo">{{TITLE}}</div>
+          <p class="boot-hint" id="boot-hint">Warming the sky…</p>
+          <div class="boot-bar"><i id="boot-fill"></i></div>
+        </div>
+      </section>
+
+      <section class="screen screen-title" data-screen="title" role="dialog" aria-modal="true" aria-labelledby="title-heading" hidden>
+        <div class="title-wrap">
+          <p class="eyebrow">AQ-3 3D starter</p>
+          <h1 id="title-heading" class="logo">{{TITLE}}</h1>
+          <p class="tagline">Ride the golden hour. Gather the eight light shards before the sun goes down.</p>
+          <div class="menu">
+            <button type="button" class="btn btn-primary" data-aq3="start" data-primary>Play</button>
+            <div class="menu-row">
+              <button type="button" class="btn" data-action="howto">How to play</button>
+              <button type="button" class="btn" data-action="settings">Settings</button>
+              <button type="button" class="btn" data-action="credits">Credits</button>
+            </div>
+          </div>
+          <p class="best" data-best>Best: no runs yet</p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="howto" role="dialog" aria-modal="true" aria-labelledby="howto-heading" hidden>
+        <div class="panel">
+          <p class="eyebrow">How to play</p>
+          <h2 id="howto-heading">Three things to know</h2>
+          <div class="cards">
+            <article class="card">
+              <span class="card-num">1</span>
+              <h3>Goal</h3>
+              <p>Collect all eight light shards floating around the islands before the 60-second timer runs out.</p>
+            </article>
+            <article class="card">
+              <span class="card-num">2</span>
+              <h3>Controls</h3>
+              <p><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd> steer. <kbd>W</kbd> <kbd>S</kbd> or <kbd>↑</kbd> <kbd>↓</kbd> climb and dive. <kbd>Space</kbd> or <kbd>Shift</kbd> boosts. <kbd>Esc</kbd> pauses. Drag on the canvas to steer, or use the on-screen pad on touch.</p>
+            </article>
+            <article class="card">
+              <span class="card-num">3</span>
+              <h3>One tip</h3>
+              <p>Climbing costs speed and diving buys it back. Save your boost for the long gap to the crystal crown.</p>
+            </article>
+          </div>
+          <div class="menu-row panel-actions">
+            <button type="button" class="btn" data-action="howto-back">Back</button>
+            <button type="button" class="btn btn-primary" data-action="howto-play" data-primary>Play</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="pause" role="dialog" aria-modal="true" aria-labelledby="pause-heading" hidden>
+        <div class="panel panel-small">
+          <p class="eyebrow">Paused</p>
+          <h2 id="pause-heading">Take a breath</h2>
+          <p class="muted" id="pause-summary">Shards 0 / 8 · 1:00 left</p>
+          <div class="menu">
+            <button type="button" class="btn btn-primary" data-action="resume" data-primary>Resume</button>
+            <button type="button" class="btn" data-action="restart">Restart</button>
+            <button type="button" class="btn" data-action="howto">How to play</button>
+            <button type="button" class="btn" data-action="settings">Settings</button>
+            <button type="button" class="btn btn-ghost" data-action="quit">Quit to title</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="settings" role="dialog" aria-modal="true" aria-labelledby="settings-heading" hidden>
+        <div class="panel">
+          <p class="eyebrow">Settings</p>
+          <h2 id="settings-heading">Sound, view and comfort</h2>
+          <div class="setting-grid">
+            <label class="setting" for="set-master">
+              <span class="setting-name">Master volume</span>
+              <span class="setting-control">
+                <input id="set-master" data-setting="master" type="range" min="0" max="100" step="5" value="80" />
+                <output for="set-master" data-output="master">80</output>
+              </span>
+            </label>
+            <label class="setting" for="set-music">
+              <span class="setting-name">Music volume</span>
+              <span class="setting-control">
+                <input id="set-music" data-setting="music" type="range" min="0" max="100" step="5" value="60" />
+                <output for="set-music" data-output="music">60</output>
+              </span>
+            </label>
+            <label class="setting" for="set-sfx">
+              <span class="setting-name">Effects volume</span>
+              <span class="setting-control">
+                <input id="set-sfx" data-setting="sfx" type="range" min="0" max="100" step="5" value="80" />
+                <output for="set-sfx" data-output="sfx">80</output>
+              </span>
+            </label>
+            <label class="setting" for="set-quality">
+              <span class="setting-name">Quality</span>
+              <span class="setting-control">
+                <select id="set-quality" data-setting="quality">
+                  <option value="high">High</option>
+                  <option value="balanced">Balanced</option>
+                  <option value="low">Low</option>
+                </select>
+              </span>
+            </label>
+            <label class="setting setting-check" for="set-shake">
+              <span class="setting-name">Screen shake</span>
+              <input id="set-shake" data-setting="shake" type="checkbox" checked />
+            </label>
+            <label class="setting setting-check" for="set-reduced">
+              <span class="setting-name">Reduced motion</span>
+              <input id="set-reduced" data-setting="reducedMotion" type="checkbox" />
+            </label>
+          </div>
+          <p class="setting-note">Low quality lowers the render resolution, thins the clouds and turns off wing trails. Changes save right away.</p>
+          <div class="menu-row panel-actions">
+            <button type="button" class="btn btn-ghost" data-action="reset-best">Reset best score</button>
+            <button type="button" class="btn btn-primary" data-action="settings-back" data-primary>Back</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="results" role="dialog" aria-modal="true" aria-labelledby="results-heading" hidden>
+        <div class="panel panel-small">
+          <p class="eyebrow" id="results-eyebrow">Run complete</p>
+          <h2 id="results-heading">You caught the light</h2>
+          <p class="muted" id="results-line">All eight shards collected before sunset.</p>
+          <dl class="stats">
+            <div><dt>Shards</dt><dd id="results-shards">0 / 8</dd></div>
+            <div><dt>Time</dt><dd id="results-time">0:00.0</dd></div>
+            <div><dt>Best</dt><dd data-best>—</dd></div>
+          </dl>
+          <div class="menu-row panel-actions">
+            <button type="button" class="btn btn-primary" data-action="play-again" data-primary>Play again</button>
+            <button type="button" class="btn" data-action="title">Title</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="credits" role="dialog" aria-modal="true" aria-labelledby="credits-heading" hidden>
+        <div class="panel">
+          <p class="eyebrow">Credits</p>
+          <h2 id="credits-heading">Built on shoulders</h2>
+          <ul class="credits-list">
+            <li><b>Three.js</b> — MIT license. Pinned locally in <code>vendor/</code>, never loaded from a CDN.</li>
+            <li><b>AQ-3 Game Studio</b> — MIT license. Starter architecture, UI system and test hooks.</li>
+            <li><b>Art and world</b> — sky, islands, glider and UI are built from code in this starter. Generated art you add is credited in <code>studio/CREDITS.md</code>.</li>
+            <li><b>Music and sound</b> — register cues in <code>assets/manifest.json</code> and credit each source in <code>studio/CREDITS.md</code>.</li>
+          </ul>
+          <div class="menu-row panel-actions">
+            <button type="button" class="btn btn-primary" data-action="credits-back" data-primary>Back</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="error" role="alertdialog" aria-modal="true" aria-labelledby="error-heading" hidden>
+        <div class="panel panel-small">
+          <p class="eyebrow">Graphics unavailable</p>
+          <h2 id="error-heading">AQ-3 needs WebGL 2</h2>
+          <p class="muted" id="error-detail">This browser or device could not start WebGL 2. Turn on hardware acceleration or try a current Chrome, Edge or Firefox, then reload.</p>
+          <div class="menu-row panel-actions">
+            <button type="button" class="btn btn-primary" data-action="reload" data-primary>Reload</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="boot-error" class="screen" role="alertdialog" aria-modal="true" aria-labelledby="boot-error-heading" hidden>
+        <div class="panel panel-small">
+          <p class="eyebrow">Engine not loaded</p>
+          <h2 id="boot-error-heading">The 3D engine did not start</h2>
+          <p class="muted">Run <code>node scripts/studio.mjs add three</code> to place <code>vendor/three.module.min.js</code>, then reload. If the file is already there, open the browser console for details.</p>
+          <div class="menu-row panel-actions">
+            <button type="button" class="btn btn-primary" data-action="reload">Reload</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+    </div>
+
+    <noscript>
+      <div class="noscript">AQ-3 needs JavaScript to fly. Turn it on and reload.</div>
+    </noscript>
+
+    <script>
+      window.setTimeout(function () {
+        if (window.__aq3 && window.__aq3.ready) return;
+        if (window.__aq3BootError) return;
+        var boot = document.querySelector('[data-screen="boot"]');
+        if (boot) boot.hidden = true;
+        var err = document.getElementById('boot-error');
+        if (err) err.hidden = false;
+      }, 9000);
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+# STATE — Skyshard
+
+- Milestone: M3 Production implementation complete, M6 QA pending (browser verification)
+- Stage: code complete, static checks pass; awaiting parent browser QA, screenshots and gate evidence
+- Top task: run the browser playtest (title → play → steer/boost → shard → ring → fall/respawn → early beacon → win → lose → restart), fix anything it finds, then fill QA_REPORT gates
+- Last verified: 2026-12-29 — `node --check` on all six JS files, manifest JSON parse, world-geometry reachability script, `studio.mjs check` (only TOKEN + QA_GATE rows remaining before docs were filled)
+- Routes: image = code-built 3D + CanvasTextures (no image generator needed); audio = host sound tool (11 cues generated, ffmpeg-processed); 3D = Three.js 0.170 vendored via `studio.mjs add three`
+- Facts:
+  - Stack: Three.js 0.170 (WebGL2), no bundler, 480-class layout in world units
+  - Settings key: aq3.skyshard.settings.v1
+  - Save key: aq3.skyshard.save.v1
+  - Run limit 150 s; 12 shards; 3 rings; beacon core (−2.0, 48.8, −86.2), radius 4.6, |dy| ≤ 6.0; medals 55 / 80 s
+  - HUD ids: hud-shards-count, hud-rings, hud-hint, hud-time, hud-boost-fill
+  - Test hook: __aq3.ready/state/snapshot/start()/press()/setVirtual()/teleport()/win()/lose()
+- Parked ideas (not built in this release):
+  - Second medal tier for all-rings runs
+  - Weather pass (rain island, moving clouds casting shade)
+  - Ghost skiff replay of the best time
+  - Blender-authored lighthouse or skiff model
+  - Gamepad-specific button-glyph hints
+- Known limits:
+  - Audio playback and slider behaviour are unverified until browser QA
+  - Screen-reader path and touch layout are implemented but unverified in a real device
+  - Title camera orbit and lighthouse beam appearance are unverified visually
+  - Frame rate and draw-call count are estimated, not measured
+- Next: parent browser QA → screenshots → gate evidence → README/STORE_PAGE screenshot list → release

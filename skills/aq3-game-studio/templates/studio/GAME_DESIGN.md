@@ -1,0 +1,72 @@
+# Game Design — {{TITLE}}
+
+> The design is decisions with numbers. Every verb, enemy, screen and timer has one. No unfilled tokens may remain.
+
+## 1. Core loop
+
+```
+{{LOOP_DIAGRAM}}
+```
+- 30-second loop: {{LOOP_30S}}
+- 5-minute arc: {{ARC_5MIN}}
+- Signature mechanic (the one thing to remember): {{SIGNATURE_MECHANIC}}
+
+## 2. Verbs (the player's complete vocabulary)
+
+| Verb | Input (keyboard / pointer / touch / gamepad) | Tuning numbers | Answers in under 100 ms with |
+| --- | --- | --- | --- |
+| Move | {{MOVE_INPUT}} | {{MOVE_NUMBERS}} | {{MOVE_FEEDBACK}} |
+| Primary | {{PRIMARY_INPUT}} | {{PRIMARY_NUMBERS}} | {{PRIMARY_FEEDBACK}} |
+| Dash | {{DASH_INPUT}} | {{DASH_NUMBERS}} | {{DASH_FEEDBACK}} |
+| Special | {{SPECIAL_INPUT}} | {{SPECIAL_NUMBERS}} | {{SPECIAL_FEEDBACK}} |
+
+Use the defaults in game-feel.md (buffer 120 ms, coyote 100 ms, hit-stop 60–90 ms, i-frames 0.8 s, dash 0.18 s / 0.9 s cooldown).
+
+## 3. Enemies, obstacles, pickups
+
+| Name | Role | Telegraphed by | Counter | Health / value | First appears |
+| --- | --- | --- | --- | --- | --- |
+| {{ENEMY_1}} | {{ENEMY_1_ROLE}} | {{ENEMY_1_TELL}} | {{ENEMY_1_COUNTER}} | {{ENEMY_1_STATS}} | {{ENEMY_1_WHEN}} |
+| {{ENEMY_2}} | {{ENEMY_2_ROLE}} | {{ENEMY_2_TELL}} | {{ENEMY_2_COUNTER}} | {{ENEMY_2_STATS}} | {{ENEMY_2_WHEN}} |
+| {{ENEMY_3}} | {{ENEMY_3_ROLE}} | {{ENEMY_3_TELL}} | {{ENEMY_3_COUNTER}} | {{ENEMY_3_STATS}} | {{ENEMY_3_WHEN}} |
+| {{PICKUP_1}} | {{PICKUP_1_ROLE}} | {{PICKUP_1_LOOK}} | — | {{PICKUP_1_VALUE}} | {{PICKUP_1_WHEN}} |
+
+## 4. Pacing and progression
+
+| Beat | Time / wave | What enters | Purpose |
+| --- | --- | --- | --- |
+| Teach | {{BEAT_1_TIME}} | {{BEAT_1_CONTENT}} | Learn the signature verb safely |
+| Twist | {{BEAT_2_TIME}} | {{BEAT_2_CONTENT}} | Combine verbs under pressure |
+| Test | {{BEAT_3_TIME}} | {{BEAT_3_CONTENT}} | Finale that checks everything taught |
+
+## 5. Screens and states
+
+- [ ] Title: {{TITLE_SCREEN}}
+- [ ] How to play (max 3 cards): {{HOWTO_SCREEN}}
+- [ ] HUD (max 4 clusters): {{HUD}}
+- [ ] Pause: Resume, Restart, How to play, Settings, Quit to title
+- [ ] Settings: Master / Music / SFX sliders, Screen shake, Reduced motion, {{EXTRA_SETTING}}
+- [ ] Results: win and lose text, stats, best, Play again, Title
+- [ ] Credits: {{CREDITS_SCREEN}}
+- [ ] Loading and asset-failure message
+
+## 6. Win, lose, restart
+
+- Win: {{WIN_CONDITION}}
+- Lose: {{LOSE_CONDITION}}
+- Restart is one click or key from results and pause: yes
+- Saved between sessions: best score {{BEST_RULE}} in `{{SAVE_KEY}}`; settings in `{{SETTINGS_KEY}}`
+
+## 7. First 30 seconds (onboarding)
+
+1. {{ONBOARD_1}}
+2. {{ONBOARD_2}}
+3. {{ONBOARD_3}}
+
+## 8. Content checklist (tick in QA when present)
+
+- [ ] {{CONTENT_1}}
+- [ ] {{CONTENT_2}}
+- [ ] {{CONTENT_3}}
+- [ ] {{CONTENT_4}}
+- [ ] Audio: music loop, ambience, UI cues, every verb, hit, death, pickup, win, lose

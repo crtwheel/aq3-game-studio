@@ -1,0 +1,173 @@
+{
+  "project": "Emberwake",
+  "assets": [
+    {
+      "id": "keeper",
+      "path": "assets/img/keeper.png",
+      "type": "sprite",
+      "source": "Host image tool (AI-generated) — keyed, trimmed, desized to 30x46 and palette-locked (24 colours) with scripts/media_prep.py",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Lantern Keeper player sprite; feet anchor at (0.5, 0.92); mirrored for left-facing."
+    },
+    {
+      "id": "gloomling",
+      "path": "assets/img/gloomling.png",
+      "type": "sprite",
+      "source": "Host image tool (AI-generated) — keyed, trimmed, desized to 24x24 and palette-locked (10 colours) with scripts/media_prep.py",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Gloomling walker; cyan eyes are drawn additively over the sprite at night."
+    },
+    {
+      "id": "wisp",
+      "path": "assets/img/wisp.png",
+      "type": "sprite",
+      "source": "Host image tool (AI-generated) — keyed with soft alpha, desized to 13x30 and palette-locked (12 colours) with scripts/media_prep.py",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Wisp caster; floats with a bob, keeps its distance and fires teal bolts."
+    },
+    {
+      "id": "brute",
+      "path": "assets/img/brute.png",
+      "type": "sprite",
+      "source": "Host image tool (AI-generated) — keyed, trimmed, desized to 60x58 and palette-locked (18 colours) with scripts/media_prep.py",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Brute charger; 14 warmth-points of health, telegraphed charge attack."
+    },
+    {
+      "id": "cinder",
+      "path": "assets/img/cinder.png",
+      "type": "sprite",
+      "source": "Host image tool (AI-generated) — keyed, trimmed, desized to 10x12 and palette-locked (10 colours) with scripts/media_prep.py",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Cinder pickup dropped by fallen shadows; restores warmth and builds the combo."
+    },
+    {
+      "id": "backdrop",
+      "path": "assets/img/backdrop.png",
+      "type": "plate",
+      "source": "Host image tool (AI-generated) — cropped to 16:9, downscaled to 480x270 and palette-locked (32 colours, Floyd-Steinberg dither) with scripts/media_prep.py",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Night arena: snow clearing, standing stones and the stone fire ring at (241, 196)."
+    },
+    {
+      "id": "keyart",
+      "path": "assets/img/keyart-480.png",
+      "type": "keyart",
+      "source": "Host image tool (AI-generated) — cropped to 16:9, downscaled to 480x270 and palette-locked (48 colours, dithered) with scripts/media_prep.py",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Title key art: the Lantern Keeper, the Last Ember and watching shadow creatures."
+    },
+    {
+      "id": "theme",
+      "path": "assets/audio/theme.mp3",
+      "type": "music",
+      "source": "Host music tool (AI-generated) — 48.9 s seamless loop, loudness-normalised (I=-16) with ffmpeg, 112 kbps",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Cozy dark-fantasy harp and kalimba in D minor, 84 BPM. Title, play and results."
+    },
+    {
+      "id": "fire",
+      "path": "assets/audio/fire-loop.mp3",
+      "type": "ambience",
+      "source": "Host sound tool (AI-generated) — crossfaded into a 7.4 s seamless loop, loudness-normalised (I=-22) with ffmpeg",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Crackling ember fire ambience under the music."
+    },
+    {
+      "id": "dawn",
+      "path": "assets/audio/dawn.mp3",
+      "type": "sfx",
+      "source": "Host sound tool (AI-generated) — loudness-normalised (I=-17) with ffmpeg",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Win sting: harp glissando, choir hum and a bell as dawn breaks."
+    },
+    {
+      "id": "lose",
+      "path": "assets/audio/lose.mp3",
+      "type": "sfx",
+      "source": "Host sound tool (AI-generated) — loudness-normalised (I=-17) with ffmpeg",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Game-over sting when warmth reaches zero."
+    },
+    {
+      "id": "horn",
+      "path": "assets/audio/horn.mp3",
+      "type": "sfx",
+      "source": "Host sound tool (AI-generated) — loudness-normalised (I=-16) with ffmpeg",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Low horn marking the start of each night."
+    },
+    {
+      "id": "slash",
+      "path": "assets/audio/slash.mp3",
+      "type": "sfx",
+      "source": "Host sound tool (AI-generated) — loudness-normalised (I=-17) with ffmpeg",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Lantern flare swing whoosh."
+    },
+    {
+      "id": "hit",
+      "path": "assets/audio/hit.mp3",
+      "type": "sfx",
+      "source": "Host sound tool (AI-generated) — loudness-normalised (I=-16) with ffmpeg",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Punchy impact when a flare connects."
+    },
+    {
+      "id": "death",
+      "path": "assets/audio/death.mp3",
+      "type": "sfx",
+      "source": "Host sound tool (AI-generated) — loudness-normalised (I=-17) with ffmpeg",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Shadow creature dissolves when defeated."
+    },
+    {
+      "id": "pickup",
+      "path": "assets/audio/pickup.mp3",
+      "type": "sfx",
+      "source": "Host sound tool (AI-generated) — loudness-normalised (I=-17) with ffmpeg",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Cinder pickup; pitched up with the combo multiplier."
+    },
+    {
+      "id": "hurt",
+      "path": "assets/audio/hurt.mp3",
+      "type": "sfx",
+      "source": "Host sound tool (AI-generated) — loudness-normalised (I=-16) with ffmpeg",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Dull thud when the Keeper loses warmth."
+    },
+    {
+      "id": "dash",
+      "path": "assets/audio/dash.mp3",
+      "type": "sfx",
+      "source": "Host sound tool (AI-generated) — loudness-normalised (I=-19) with ffmpeg",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Short dash whoosh."
+    },
+    {
+      "id": "flare",
+      "path": "assets/audio/flare.mp3",
+      "type": "sfx",
+      "source": "Host sound tool (AI-generated) — loudness-normalised (I=-16) with ffmpeg",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Warm burst of lantern flame layered under the slash whoosh."
+    },
+    {
+      "id": "ui-click",
+      "path": "assets/audio/ui-click.mp3",
+      "type": "sfx",
+      "source": "Host sound tool (AI-generated) — loudness-normalised (I=-23) with ffmpeg",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Soft wooden click for every menu button."
+    },
+    {
+      "id": "ui-back",
+      "path": "assets/audio/ui-back.mp3",
+      "type": "sfx",
+      "source": "Host sound tool (AI-generated) — loudness-normalised (I=-23) with ffmpeg",
+      "license": "project original (AI-generated for this project)",
+      "notes": "Lower cancel click for Back and close actions."
+    }
+  ]
+}
