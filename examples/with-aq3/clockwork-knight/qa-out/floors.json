@@ -1,0 +1,118 @@
+{
+  "5": {
+    "floor": 5,
+    "cleared": true,
+    "tries": 1,
+    "seconds": 8.1,
+    "attempts": [
+      {
+        "attempt": 1,
+        "ok": true,
+        "why": "cleared"
+      }
+    ]
+  },
+  "6": {
+    "floor": 6,
+    "cleared": true,
+    "tries": 1,
+    "seconds": 6.5,
+    "attempts": [
+      {
+        "attempt": 1,
+        "ok": true,
+        "why": "cleared",
+        "dashed": 1
+      }
+    ]
+  },
+  "7": {
+    "floor": 7,
+    "cleared": true,
+    "tries": 1,
+    "seconds": 5.2,
+    "attempts": [
+      {
+        "attempt": 1,
+        "ok": true,
+        "why": "cleared",
+        "dashed": 0
+      }
+    ]
+  },
+  "8": {
+    "floor": 8,
+    "cleared": true,
+    "tries": 1,
+    "seconds": 5.3,
+    "attempts": [
+      {
+        "attempt": 1,
+        "ok": true,
+        "why": "cleared"
+      }
+    ]
+  },
+  "9": {
+    "floor": 9,
+    "cleared": true,
+    "tries": 1,
+    "seconds": 5.3,
+    "attempts": [
+      {
+        "attempt": 1,
+        "ok": true,
+        "why": "cleared"
+      }
+    ]
+  },
+  "10": {
+    "floor": 10,
+    "cleared": true,
+    "tries": 1,
+    "seconds": 3.9,
+    "attempts": [
+      {
+        "attempt": 1,
+        "ok": true,
+        "hops": 5,
+        "why": "cleared"
+      }
+    ]
+  },
+  "11": {
+    "floor": 11,
+    "cleared": true,
+    "tries": 1,
+    "seconds": 7.1,
+    "attempts": [
+      {
+        "attempt": 1,
+        "ok": true,
+        "why": "cleared"
+      }
+    ]
+  },
+  "12": {
+    "floor": 12,
+    "cleared": true,
+    "tries": 1,
+    "seconds": 4.7,
+    "attempts": [
+      {
+        "attempt": 1,
+        "ok": true,
+        "hops": 4,
+        "dashed": 1,
+        "landedOnTop": true,
+        "endState": "results",
+        "floor": 12,
+        "why": "cleared"
+      }
+    ]
+  },
+  "when": "2026-12-30T00:42:33.672Z",
+  "url": "http://127.0.0.1:3099/index.html",
+  "errors": [],
+  "pass": true
+}

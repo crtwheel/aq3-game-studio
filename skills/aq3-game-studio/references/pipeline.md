@@ -23,8 +23,10 @@ The pipeline exists so that nobody — human or model — has to keep the whole 
     AUDIO_SHEET.md         cue sheet: id, event, file, source, loop, gain
     TASK_BOARD.md          ordered task cards (M2 → M7)
     STATE.md               current milestone, last verified build, top task, facts, limits
-    QA_REPORT.md           gate table G0–G8, Verified / Partial / Unverified, bugs
-    STORE_PAGE.md          release copy (M7)
+    QA_REPORT.md           gate table G0–G8, Scorecard, Verified / Partial / Unverified, bugs
+    POLISH_LOG.md          three polish passes (P1–P3), measurements, P01–P60 checklist
+    STORE_PAGE.md          release copy + commercial check (M7)
+    MARKETING.md           tags, clip scripts, creator outreach, metrics (M7 / AQ3 SELL)
     CREDITS.md             sources, licenses, provenance
   README.md                how to play and run
 ```
@@ -39,10 +41,10 @@ Rules: `assets/manifest.json` is the only truth about assets. If a file is not i
 | **M1 Design** | Decide everything before building | loop; verbs table with numbers; enemy/obstacle table; progression and pacing; screen list; content list; win/lose; ART_BIBLE; TECHNICAL_PLAN; TASK_BOARD | A developer could build from the docs without asking a question |
 | **M2 Greybox** | A playable core that is already fun | starter runs; movement and primary verb; one enemy/obstacle; win/lose; restart; pause; test hook; feel numbers | Scripted playtest passes; zero console errors; first-impression test on greybox is "I want another go" |
 | **M3 Production** | Replace greybox with finished, outsourced art | key art/plate; sprites; keying and palette lock; FX; pickups; manifest entries; reviews at game size | Every briefed asset exists and is registered; no placeholder shapes left on screen |
-| **M4 Integration** | Make it look and feel like one game | art wired; FX on events; particles; light overlay; camera; HUD; title; how-to; pause; settings; results; narrow layout | All screens exist; title-to-gameplay screenshot matches ART_BIBLE |
+| **M4 Integration** | Make it look and feel like one game | art wired; FX on events; particles; light overlay; camera; HUD; title; how-to; pause; settings; results; narrow layout; aaa-craft presentation anchors A1–A9 and the 12 weak-model musts (§6.1) | All screens exist; title-to-gameplay screenshot matches ART_BIBLE; anchors have proof screenshots |
 | **M5 Audio** | Give it a voice | cue sheet; music and ambience loops; SFX; UI cues; buses and sliders; mute; loop seams; silent-button audit | Every cue wired and audible; audio settings persist |
-| **M6 QA & polish** | Find and kill every unfinished edge | gates G0–G8; scripted playtest; manual matrix; perf run; accessibility; two Pass P polish rounds; validator | Every gate PASS with evidence; validator PASS; no bug above severity 2 |
-| **M7 Ship** | Make it presentable | README/store page; screenshots; capsule; credits; licenses; changelog; clean-server test | Validator PASS after final edit; release package complete |
+| **M6 QA & polish** | Find and kill every unfinished edge | gates G0–G8; scripted playtest; manual matrix; perf run; accessibility; the three-pass polish protocol and P01–P60 checklist (aaa-craft.md); POLISH_LOG.md; scorecard; validator | Every gate PASS with evidence; scorecard average ≥ 4.0 with nothing below 3; validator PASS; no bug above severity 2 |
+| **M7 Ship** | Make it presentable | README/store page; commercial check (commercial.md) + MARKETING.md; screenshots; capsule; credits; licenses; changelog; clean-server test | Validator PASS after final edit; release package complete; revenue limits stated honestly |
 
 Do not skip forward: art before a fun greybox wastes assets; audio before screens exist hides missing cues; release checks before polish only certify an unfinished game.
 
@@ -151,7 +153,9 @@ Report: files changed, evidence, anything unverified.
 - Every screen, verb, enemy and state in GAME_DESIGN exists and is reachable.
 - Every asset is registered with source and license; no placeholder shape or lorem text ships.
 - Every cue in AUDIO_SHEET is wired; every button has feedback.
-- G0–G8 are PASS in QA_REPORT with real evidence; `studio.mjs check` prints PASS.
+- G0–G8 are PASS in QA_REPORT with real evidence; the scorecard average is ≥ 4.0 with no criterion below 3; `studio.mjs check` prints PASS.
+- `studio/POLISH_LOG.md` records the three polish passes, the measurements and the P01–P60 checklist; unticked MUST items are listed under Known limits.
+- The commercial check and release files (STORE_PAGE.md, MARKETING.md) are filled or the report says why the game is not for sale.
 - The end-of-pass report lists Verified, Partial and Unverified items honestly.
 - A fresh static server serves the folder, and the game runs from title to results without a console error.
 

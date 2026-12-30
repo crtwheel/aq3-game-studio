@@ -4,10 +4,10 @@
 
 ## Stack
 
-- Engine: {{ENGINE}} (AQ-3 2D starter / AQ-3 3D starter / Godot 4 / other: {{ENGINE_OTHER}})
+- Engine: {{ENGINE}} (AQ-3 2D starter / AQ-3 platformer starter / AQ-3 3D starter / Godot 4 / other: {{ENGINE_OTHER}})
 - Logical resolution / camera: {{RESOLUTION}}
 - Rendering: {{RENDERING}}
-- Build: none (static folder served over HTTP). Run: `node scripts/studio.mjs serve . --port 3000`
+- Build: none (static folder served over HTTP). Run from the game folder: `node <skill-dir>/scripts/studio.mjs serve . --port 3000`, where `<skill-dir>` is the folder that holds `SKILL.md` (or `python3 -m http.server 8080`).
 - Runtime dependencies: {{RUNTIME_DEPS}} (none expected; Three.js pinned in `vendor/` for 3D)
 
 ## Files and ownership
@@ -26,14 +26,14 @@
 | Action | Keyboard | Pointer | Touch | Gamepad |
 | --- | --- | --- | --- | --- |
 | {{ACTION_MOVE}} | {{KEY_MOVE}} | — | left stick | left stick |
-| {{ACTION_PRIMARY}} | {{KEY_PRIMARY}} | click / hold | PULSE button | A / RB |
+| {{ACTION_PRIMARY}} | {{KEY_PRIMARY}} | click / tap | action button | A / RB |
 | {{ACTION_DASH}} | {{KEY_DASH}} | right click | DASH button | X / LB |
 | Pause | Esc / P | pause button | pause button | Start |
 
 ## Data and persistence
 
-- Settings key: `{{SETTINGS_KEY}}` → `{ master, music, sfx, shake, reducedMotion{{EXTRA_SETTING_KEY}} }`
-- Save key: `{{SAVE_KEY}}` → `{ {{SAVE_FIELDS}} }`
+- Settings key: `aq3.{{SLUG}}.settings.v1` → `{ master, music, sfx, shake, reducedMotion{{EXTRA_SETTING_KEY}} }`
+- Save key: `aq3.{{SLUG}}.save.v1` → `{ {{SAVE_FIELDS}} }`
 - World constants: arena bounds {{BOUNDS}}; key positions {{KEY_POSITIONS}}
 
 ## Test hook

@@ -1,0 +1,162 @@
+{
+  "project": "{{TITLE}}",
+  "assets": [
+    {
+      "id": "knight",
+      "path": "assets/img/knight.png",
+      "type": "sprite",
+      "source": "generated:host image tool (2026-12-29); magenta spill cleanup then media_prep.py key --height 28 --colors 22",
+      "license": "AI-generated for this project",
+      "prompt": "Pixel art game sprite, side view, full body: a tiny knight with a round brass helmet, glowing amber plume, dark steel-blue armor, cream scarf, short bronze sword, facing right, flat magenta background",
+      "notes": "17x28 RGBA, 22 colours; feet anchor bottom centre"
+    },
+    {
+      "id": "gear_saw",
+      "path": "assets/img/gear-saw.png",
+      "type": "sprite",
+      "source": "generated:host image tool (2026-12-29); media_prep.py key --height 22 --colors 16",
+      "license": "AI-generated for this project",
+      "prompt": "Pixel art game sprite: circular clockwork saw blade of brass with red-orange hot teeth and an amber hub, flat magenta background",
+      "notes": "23x22 RGBA, 16 colours; rotated in engine around centre"
+    },
+    {
+      "id": "clock_door",
+      "path": "assets/img/clock-door.png",
+      "type": "sprite",
+      "source": "generated:host image tool (2026-12-29); media_prep.py key --height 34 --colors 18",
+      "license": "AI-generated for this project",
+      "prompt": "Pixel art game sprite: ornate arched brass clockwork hatch door with a glowing amber clock face and two dark hands, flat magenta background",
+      "notes": "25x34 RGBA, 18 colours; exit hatch"
+    },
+    {
+      "id": "tower_plate",
+      "path": "assets/img/tower-plate.png",
+      "type": "image",
+      "source": "generated:host image tool (2026-12-29); media_prep.py plate --width 480 --height 270 --colors 40",
+      "license": "AI-generated for this project",
+      "prompt": "HD pixel art game background plate, 16:9: interior of a colossal collapsing clock tower at night, brass gears, tall gothic window, teal moonlight, distant amber clock face, calm low-contrast centre, no characters, no text",
+      "notes": "480x270, 40 colours, gameplay backdrop"
+    },
+    {
+      "id": "keyart_bg",
+      "path": "assets/img/keyart-bg.png",
+      "type": "image",
+      "source": "generated:host image tool (2026-12-29); media_prep.py plate --width 480 --height 270 --colors 64",
+      "license": "AI-generated for this project",
+      "prompt": "HD pixel art game key art, 16:9: a tiny brass knight on a tilting gear platform inside a giant collapsing clock tower, glowing amber clock face, teal moonlight, falling cogs, no text",
+      "notes": "480x270, 64 colours, title screen art; source for docs/capsule-bg.png"
+    },
+    {
+      "id": "music_main",
+      "path": "assets/audio/music-main.mp3",
+      "type": "audio",
+      "source": "synthesized: qa/audio_synth.py (numpy + ffmpeg); host music tool allowance was exhausted for the day",
+      "license": "Generated for this project (procedural synthesis)",
+      "notes": "38.4 s seamless loop, A minor, 100 BPM, music box + celesta + pad + ticking percussion, 112 kbps"
+    },
+    {
+      "id": "amb_loop",
+      "path": "assets/audio/amb-loop.mp3",
+      "type": "audio",
+      "source": "synthesized: qa/audio_synth.py (numpy + ffmpeg); host sound tool unavailable",
+      "license": "Generated for this project (procedural synthesis)",
+      "notes": "8 s seamless ambience loop: clock tick-tock, gear rumble, window wind"
+    },
+    {
+      "id": "ui_click",
+      "path": "assets/audio/ui-click.mp3",
+      "type": "audio",
+      "source": "synthesized: qa/audio_synth.py",
+      "license": "Generated for this project (procedural synthesis)",
+      "notes": "0.13 s brass switch tick"
+    },
+    {
+      "id": "ui_back",
+      "path": "assets/audio/ui-back.mp3",
+      "type": "audio",
+      "source": "synthesized: qa/audio_synth.py",
+      "license": "Generated for this project (procedural synthesis)",
+      "notes": "0.16 s lower wooden click"
+    },
+    {
+      "id": "jump",
+      "path": "assets/audio/jump.mp3",
+      "type": "audio",
+      "source": "synthesized: qa/audio_synth.py",
+      "license": "Generated for this project (procedural synthesis)",
+      "notes": "0.29 s spring chirp"
+    },
+    {
+      "id": "land",
+      "path": "assets/audio/land.mp3",
+      "type": "audio",
+      "source": "synthesized: qa/audio_synth.py",
+      "license": "Generated for this project (procedural synthesis)",
+      "notes": "0.26 s soft boot thud on metal"
+    },
+    {
+      "id": "dash",
+      "path": "assets/audio/dash.mp3",
+      "type": "audio",
+      "source": "synthesized: qa/audio_synth.py",
+      "license": "Generated for this project (procedural synthesis)",
+      "notes": "0.34 s airy metallic whoosh"
+    },
+    {
+      "id": "shard",
+      "path": "assets/audio/shard.mp3",
+      "type": "audio",
+      "source": "synthesized: qa/audio_synth.py",
+      "license": "Generated for this project (procedural synthesis)",
+      "notes": "0.78 s three-note rising celesta chime"
+    },
+    {
+      "id": "death",
+      "path": "assets/audio/death.mp3",
+      "type": "audio",
+      "source": "synthesized: qa/audio_synth.py",
+      "license": "Generated for this project (procedural synthesis)",
+      "notes": "0.99 s bell toll with low thud"
+    },
+    {
+      "id": "creak",
+      "path": "assets/audio/creak.mp3",
+      "type": "audio",
+      "source": "synthesized: qa/audio_synth.py",
+      "license": "Generated for this project (procedural synthesis)",
+      "notes": "0.39 s stressed-plate creak and ticks"
+    },
+    {
+      "id": "crumble",
+      "path": "assets/audio/crumble.mp3",
+      "type": "audio",
+      "source": "synthesized: qa/audio_synth.py",
+      "license": "Generated for this project (procedural synthesis)",
+      "notes": "0.63 s rattle and thump"
+    },
+    {
+      "id": "clear",
+      "path": "assets/audio/clear.mp3",
+      "type": "audio",
+      "source": "synthesized: qa/audio_synth.py",
+      "license": "Generated for this project (procedural synthesis)",
+      "notes": "1.04 s three-note bell reward"
+    },
+    {
+      "id": "win",
+      "path": "assets/audio/win.mp3",
+      "type": "audio",
+      "source": "synthesized: qa/audio_synth.py",
+      "license": "Generated for this project (procedural synthesis)",
+      "notes": "2.64 s rising four-note bell resolution with pad"
+    },
+    {
+      "id": "lose",
+      "path": "assets/audio/lose.mp3",
+      "type": "audio",
+      "source": "synthesized: qa/audio_synth.py",
+      "license": "Generated for this project (procedural synthesis)",
+      "notes": "2.43 s descending bell and rumble"
+    }
+  ]
+}

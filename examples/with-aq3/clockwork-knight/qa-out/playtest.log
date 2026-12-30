@@ -1,0 +1,32 @@
+boot {"state":"title","title":"Clockwork Knight — a precision platformer"}
+start {"floor":1,"floorName":"The Gate","x":54,"y":252,"onGround":true,"controlMs":59,"musicIntensity":0}
+move {"from":54,"to":85,"vx":150}
+jump {"midY":217,"midVy":-153,"midOnGround":false,"landedY":252,"landedOnGround":true}
+floor1-step1 {"x":208,"y":214,"onGround":true,"shards":1}
+floor1-step2 {"x":305,"y":176,"onGround":true,"shards":1}
+floor1-ledge {"x":410,"y":140,"onGround":true,"floor":1,"clearing":false}
+floor1-cleared {"floor":2,"floorName":"First Teeth","shards":1}
+floor2-gap {"x":268,"y":252,"onGround":true,"dead":false,"shards":2}
+floor2-dash {"x":321,"dashLeft":0.06,"dashCd":0.27,"airDash":1}
+floor2-cleared {"floor":3,"floorName":"Crumbling Landing","shards":2,"deaths":0}
+floor3-crumble1 {"x":201,"y":232,"onGround":true,"dead":false}
+floor3-crumble2 {"x":291,"y":216,"onGround":true,"dead":false,"floor":3,"shards":3}
+floor3-crumble3 {"x":383,"y":204,"onGround":true,"dead":false,"floor":3,"shards":3}
+floor3-crumble4 {"x":40,"y":252,"onGround":true,"dead":false,"floor":4,"shards":3}
+floor3-cleared {"floor":4,"floorName":"Pendulum","shards":3,"deaths":0}
+floor4-gap {"x":283,"y":252,"onGround":true,"dead":false}
+floor4-result {"floor":5,"floorName":"Gear Works","shards":4,"deaths":0}
+warp {"floor":6,"name":"Crossfire","x":40,"y":252,"onGround":true,"musicIntensity":0}
+warp {"floor":7,"name":"Clock Hands","x":40,"y":252,"onGround":true,"musicIntensity":0}
+warp {"floor":8,"name":"The Long Fall","x":36,"y":252,"onGround":true,"musicIntensity":0}
+warp {"floor":9,"name":"Escapement","x":70,"y":211,"onGround":true,"musicIntensity":1}
+warp {"floor":10,"name":"Collapse","x":36,"y":252,"onGround":true,"musicIntensity":1}
+warp {"floor":11,"name":"Mainspring","x":36,"y":252,"onGround":true,"musicIntensity":1}
+warp {"floor":12,"name":"The Bell","x":36,"y":252,"onGround":true,"musicIntensity":1}
+fps {"fps":55}
+narrow-touch {"touchLayer":true,"jumpLabel":"Jump","dashLabel":"Dash","jumpBox":{"w":82,"h":82},"overflowX":false,"overflowY":false}
+reload {"best":26.4,"storage":"{\"bestTime\":26.416666666666448,\"bestShards\":4,\"wins\":1,\"runs\":2,\"seenHowto\":true}"}
+SUMMARY {"passCount":35,"totalChecks":35,"pass":true}
+CHECKS {"boot":true,"firstRunHowto":true,"controlIn600ms":true,"hintShown":true,"objectiveBanner":true,"musicClosedStart":true,"movesRight":true,"jumps":true,"step1":true,"step2":true,"floor1Cleared":true,"dashUsed":true,"floor2Cleared":true,"floor3Cleared":true,"floor4Cleared":true,"musicOpensLate":true,"floorsLoad":true,"pauses":true,"resumes":true,"touch":true,"resultsCountUp":true,"resultsStamp":true,"resultsNextGoal":true,"resultsSettled":true,"win":true,"playAgainResets":true,"retryUnder1500":true,"lose":true,"resultsSkip":true,"persists":true,"corruptStorageSurvives":true,"settingsPersist":true,"howto":true,"credits":true,"zeroErrors":true}
+RESULTS {"controlMs":59,"firstHint":"Space — jump. Hold for height.","intensityByFloor":{"6":0,"7":0,"8":0,"9":1,"10":1,"11":1,"12":1},"fps":55,"touchUi":{"touchLayer":true,"jumpLabel":"Jump","dashLabel":"Dash","jumpBox":{"w":82,"h":82},"overflowX":false,"overflowY":false},"touchErrors":[],"win":{"snapshot":{"state":"results","floor":12,"floorName":"The Bell","room":11,"shards":4,"totalShards":12,"time":26.4,"timeLeft":213.6,"best":26.4,"bestShards":4,"wins":1,"x":36,"y":252,"vx":0,"vy":0,"onGround":true,"airDash":1,"dashLeft":0,"dashCd":0,"dead":false,"deaths":0,"clearing":false,"finishing":false,"sawX":426,"handAngles":[42,52],"particles":35,"rings":0,"ghosts":0,"movers":[[298,150]],"musicIntensity":1,"musicCutoff":20000,"resultsAnimating":false,"retryMs":0,"banner":"","fps":33},"text":{"title":"The bell rings!","rank":"Gold cog","time":"0:26.4","shards":"4 / 12","best":"0:26.4","next":"Next: every shard — 4 / 12","bar":"33%","newBestHidden":false,"focus":"Play again"},"beat":"The bell rings!","counting":{"anim":true,"time":"0:23.5","shards":"4 / 12","newBestHidden":true,"focus":"BODY"},"stamped":{"time":"0:26.4","newBestHidden":false,"medalRank":"gold","nextGoal":"Next: every shard — 4 / 12","bar":"33%"}},"retry":{"retryControlMs":19,"retryMsFromResultsShown":2340},"lose":{"snapshot":{"state":"results","floor":1,"floorName":"The Gate","room":0,"shards":0,"totalShards":12,"time":0,"timeLeft":240,"best":26.4,"bestShards":4,"wins":1,"x":54,"y":252,"vx":0,"vy":0,"onGround":false,"airDash":1,"dashLeft":0,"dashCd":0,"dead":false,"deaths":0,"clearing":false,"finishing":false,"sawX":null,"handAngles":[],"particles":0,"rings":0,"ghosts":0,"movers":[],"musicIntensity":1,"musicCutoff":19986,"resultsAnimating":false,"retryMs":2340,"banner":"","fps":41},"beat":"The tower fell","counting":{"anim":true,"focus":"BODY"},"afterSkip":{"state":"results","anim":false,"time":"0:00.0","title":"The tower fell","rank":"Tower fell","next":"Next: reach the bell — floor 1 of 12","newBestHidden":true,"focus":"Play again"}},"persistence":{"best":26.4,"savedRaw":"{\"bestTime\":26.416666666666448,\"bestShards\":4,\"wins\":1,\"runs\":2,\"seenHowto\":true}"},"settings":{"reducedMotion":true,"shake":false,"cls":true,"stored":"{\"master\":0.8,\"music\":0.6,\"sfx\":0.8,\"shake\":false,\"reducedMotion\":true}"}}
+ERRORS 0 []

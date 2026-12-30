@@ -1,4 +1,4 @@
-// main.js — "Star Gather", the AQ-3 2D starter game and the file you extend.
+// main.js — the AQ-3 2D starter game and the file you extend.
 //
 // What it already does: fixed-step movement, pulse (pulls in nearby stars),
 // dash with afterimages, pickups with hit-stop, screen shake and particles,
@@ -15,8 +15,8 @@ import { createAudio } from './audio.js';
 import { createUI } from './ui.js';
 
 const TITLE = '{{TITLE}}';
-const SAVE_KEY = 'aq3.starter2d.save.v1';
-const SETTINGS_KEY = 'aq3.starter2d.settings.v1';
+const SAVE_KEY = 'aq3.{{SLUG}}.save.v1';
+const SETTINGS_KEY = 'aq3.{{SLUG}}.settings.v1';
 
 // ── Tuning ───────────────────────────────────────────────────────────────────
 

@@ -2,11 +2,10 @@
 .work/
 .refs/
 .tmp-*/
+runs/
 node_modules/
-qa/
 **/records/
 
 # editor / OS noise
 .DS_Store
 Thumbs.db
-*.log

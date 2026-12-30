@@ -169,7 +169,7 @@ export function createUI(options = {}) {
   const bootFill = document.getElementById('boot-fill');
   const bootReload = document.getElementById('boot-reload');
 
-  bind('title').textContent = options.title || 'Star Gather';
+  bind('title').textContent = options.title || '{{TITLE}}';
 
   // Score pips: one per orb.
   const pips = hudEl('pips');

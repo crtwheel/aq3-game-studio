@@ -1,6 +1,6 @@
 # Game Design — {{TITLE}}
 
-> The design is decisions with numbers. Every verb, enemy, screen and timer has one. No unfilled tokens may remain.
+> The design is decisions with numbers. Every verb, enemy, screen and timer has one. No unfilled tokens may remain; delete rows your design does not have.
 
 ## 1. Core loop
 
@@ -13,14 +13,16 @@
 
 ## 2. Verbs (the player's complete vocabulary)
 
+Name the verbs in this game's own words (jump, dash, slash, pulse, cast, build…); do not keep words that do not apply.
+
 | Verb | Input (keyboard / pointer / touch / gamepad) | Tuning numbers | Answers in under 100 ms with |
 | --- | --- | --- | --- |
 | Move | {{MOVE_INPUT}} | {{MOVE_NUMBERS}} | {{MOVE_FEEDBACK}} |
-| Primary | {{PRIMARY_INPUT}} | {{PRIMARY_NUMBERS}} | {{PRIMARY_FEEDBACK}} |
-| Dash | {{DASH_INPUT}} | {{DASH_NUMBERS}} | {{DASH_FEEDBACK}} |
-| Special | {{SPECIAL_INPUT}} | {{SPECIAL_NUMBERS}} | {{SPECIAL_FEEDBACK}} |
+| Main verb | {{PRIMARY_INPUT}} | {{PRIMARY_NUMBERS}} | {{PRIMARY_FEEDBACK}} |
+| Mobility verb | {{DASH_INPUT}} | {{DASH_NUMBERS}} | {{DASH_FEEDBACK}} |
+| Extra verb (optional) | {{SPECIAL_INPUT}} | {{SPECIAL_NUMBERS}} | {{SPECIAL_FEEDBACK}} |
 
-Use the defaults in game-feel.md (buffer 120 ms, coyote 100 ms, hit-stop 60–90 ms, i-frames 0.8 s, dash 0.18 s / 0.9 s cooldown).
+Copy the tuning numbers from game-feel.md: precision platformer → the "Precision platformer preset" (jump 280 / rise 950 ×0.8 while held / fall 1350, buffer 120 ms, coyote 100 ms, dash 320×0.16 s, respawn 0.4 s); top-down action → walk/dash/attack table; 3D → flight and driving table. A verb with no animation, VFX, sound and camera or HUD response is not finished (feedback card, game-feel.md §1).
 
 ## 3. Enemies, obstacles, pickups
 
@@ -33,11 +35,13 @@ Use the defaults in game-feel.md (buffer 120 ms, coyote 100 ms, hit-stop 60–90
 
 ## 4. Pacing and progression
 
-| Beat | Time / wave | What enters | Purpose |
+| Beat | Time / wave / floor | What enters | Purpose |
 | --- | --- | --- | --- |
 | Teach | {{BEAT_1_TIME}} | {{BEAT_1_CONTENT}} | Learn the signature verb safely |
 | Twist | {{BEAT_2_TIME}} | {{BEAT_2_CONTENT}} | Combine verbs under pressure |
 | Test | {{BEAT_3_TIME}} | {{BEAT_3_CONTENT}} | Finale that checks everything taught |
+
+What changes at 25 / 50 / 75% of the run (count, speed, lighting, music): {{RAMP_25_50_75}}. First 10 seconds beat: {{FIRST_10S}}.
 
 ## 5. Screens and states
 
@@ -46,7 +50,7 @@ Use the defaults in game-feel.md (buffer 120 ms, coyote 100 ms, hit-stop 60–90
 - [ ] HUD (max 4 clusters): {{HUD}}
 - [ ] Pause: Resume, Restart, How to play, Settings, Quit to title
 - [ ] Settings: Master / Music / SFX sliders, Screen shake, Reduced motion, {{EXTRA_SETTING}}
-- [ ] Results: win and lose text, stats, best, Play again, Title
+- [ ] Results: win and lose text, stats, best, next goal, Play again, Title
 - [ ] Credits: {{CREDITS_SCREEN}}
 - [ ] Loading and asset-failure message
 
@@ -55,7 +59,7 @@ Use the defaults in game-feel.md (buffer 120 ms, coyote 100 ms, hit-stop 60–90
 - Win: {{WIN_CONDITION}}
 - Lose: {{LOSE_CONDITION}}
 - Restart is one click or key from results and pause: yes
-- Saved between sessions: best score {{BEST_RULE}} in `{{SAVE_KEY}}`; settings in `{{SETTINGS_KEY}}`
+- Saved between sessions: best score {{BEST_RULE}} in `aq3.{{SLUG}}.save.v1`; settings in `aq3.{{SLUG}}.settings.v1`
 
 ## 7. First 30 seconds (onboarding)
 

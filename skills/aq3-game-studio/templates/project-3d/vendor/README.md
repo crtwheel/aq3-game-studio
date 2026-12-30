@@ -4,10 +4,11 @@ This starter loads Three.js from `vendor/three.module.min.js` through the import
 map in `index.html`. Nothing is fetched from a CDN, so the game runs offline and
 `studio.mjs check` stays green on its "no external runtime URLs" rule.
 
-Add Three.js once from the game folder:
+Add Three.js once from the game folder (`<skill-dir>` is the folder that holds
+`SKILL.md`, for example `~/.agents/skills/aq3-game-studio`):
 
 ```bash
-node scripts/studio.mjs add three
+node <skill-dir>/scripts/studio.mjs add three
 ```
 
 That downloads a pinned `three.module.min.js` plus `THREE-LICENSE.txt` into this

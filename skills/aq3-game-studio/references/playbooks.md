@@ -19,11 +19,12 @@ A playbook is a fixed path. Run it without asking for confirmation. Update `stud
 | `AQ3 REVIEW`, "be honest about my game", "rate my game" | [REVIEW](#aq3-review) |
 | `AQ3 QA`, "test my game", "is it ready?" | [QA](#aq3-qa) |
 | `AQ3 SHIP`, "publish it", "write the store page" | [SHIP](#aq3-ship) |
+| `AQ3 SELL`, "sell my game", "how do I get wishlists", "how do I make money from my game" | [SELL](#aq3-sell) |
 | `AQ3 FIX: <bug>`, "the jump is broken", "it crashes when …" | [FIX](#aq3-fix) |
 | `AQ3 RESUME`, a new session on an unfinished game | [RESUME](#aq3-resume) |
 | "add <feature> to my game", "make level 2" | Mini-make: brief lines → build → verify → record |
 
-**Route words:** if the user says "2D", "pixel art", "platformer", "top-down", "side view" → 2D starter. If they say "3D", "fly", "drive", "island", "world", "race", "explore" → 3D starter. Otherwise pick the recipe that fits the idea; when two fit, pick the one that can be finished smaller and polished deeper.
+**Route words:** "platformer", "side view", "jump", "precision", "climb" → platformer starter (`--platformer`). "2D", "pixel art", "top-down", "arena", "twin-stick" → 2D starter (`--2d`). "3D", "fly", "drive", "island", "world", "race", "explore" → 3D starter (`--3d`). If two fit, pick the one that can be finished smaller and polished deeper. Never convert one starter into another view.
 
 ---
 
@@ -35,7 +36,7 @@ A playbook is a fixed path. Run it without asking for confirmation. Update `stud
 
 1. Pick a title (1–2 words, memorable) and a genre recipe below. Default stack: browser, 2D starter for 2D ideas, 3D starter (Three.js) for 3D ideas.
 2. Say one line to the user: "Building **<Title>** as a <recipe> on <stack>. I will run M0 → M7. Polish takes passes; I will not stop at 'it runs'." Then work — do not wait for permission.
-3. Scaffold: `node <skill-dir>/scripts/studio.mjs new <folder> --2d|--3d --title "<Title>"`. Run `node <skill-dir>/scripts/studio.mjs doctor` once. If specialist skills are missing, use the fallback ladder in department-map.md.
+3. Scaffold: `node <skill-dir>/scripts/studio.mjs new <folder> --2d|--platformer|--3d --title "<Title>"`. Run `node <skill-dir>/scripts/studio.mjs doctor` once. If specialist skills are missing, use the fallback ladder in department-map.md.
 
 ### The seven milestones
 
@@ -44,18 +45,19 @@ Each milestone ends with evidence and an updated `STATE.md`. Work one task card 
 | Step | Do | Exit when |
 |---|---|---|
 | **M0 Brief** | Fill `studio/GAME_BRIEF.md`: identity sentence, 3 pillars, recipe, 2–3 references (what to take from each), platform, non-goals. | Brief has no `{{tokens}}`; a stranger could tell two games apart by the pillars. |
-| **M1 Design** | Fill `GAME_DESIGN.md` (loop, verbs table, enemies/obstacles, progression, screens, content list, win/lose, tuning numbers), `ART_BIBLE.md` (palette hexes, look recipe, light, UI style, asset list with sizes), `TECHNICAL_PLAN.md` (stack, resolution, files, test plan), `TASK_BOARD.md` (M2–M7 cards, each ≤ 30 minutes). | Every screen and verb has a number or a concrete rule; asset list has sizes. |
+| **M1 Design** | Fill `GAME_DESIGN.md` (loop, verbs table in the game's own words, enemies/obstacles, progression, screens, content list, win/lose, tuning numbers — platformers copy the game-feel.md preset), `ART_BIBLE.md` (palette hexes, look recipe, light, UI style, asset list with sizes), `TECHNICAL_PLAN.md` (stack, resolution, files, test plan), `TASK_BOARD.md` (M2–M7 cards, each ≤ 30 minutes, including the polish cards in aaa-craft.md §8.3). If the game is for sale, write the greenlight score in `GAME_BRIEF.md` (commercial.md §2). | Every screen and verb has a number or a concrete rule; asset list has sizes; aaa-craft anchors A1–A9 are on the board. |
 | **M2 Greybox** | Implement the core loop in the starter with the designed verbs and feel numbers. No finished art yet. Add `window.__aq3` hooks. Play it with a scripted browser test. | Start → play → win/lose → restart works; zero console errors; the loop is worth polishing. |
 | **M3 Production** | Make assets in this order: key art or main plate → approve → character and enemy sprites → keying/cleanup/palette lock → FX → pickups/UI bits. Register each in `assets/manifest.json` with source, license, route. View every asset at game size on the real background. Reject and regenerate weak ones (max 2 retries, then fallback route). | Every asset in the brief exists, is keyed, matches the palette, and is registered. |
-| **M4 Integration & juice** | Replace greybox art, wire FX to events, add particles, light overlay, camera feel, HUD, title, how-to, pause, settings, results. Take a first-impression screenshot and judge it against ART_BIBLE. | Screenshot looks like one coherent game; every screen in the design exists. |
+| **M4 Integration & juice** | Replace greybox art, wire FX to events, add particles, light overlay, camera feel, HUD, title, how-to, pause, settings, results. Build the presentation anchors A1–A9 and the 12 weak-model musts (aaa-craft.md §6.1): designed title, 250–400 ms wipes, results ritual, UI sounds. Take a first-impression screenshot and judge it against ART_BIBLE. | Screenshot looks like one coherent game; every screen in the design exists; anchors have proof screenshots. |
 | **M5 Audio** | Fill `studio/AUDIO_SHEET.md`. Generate music (one loop) and 8–12 SFX through sound tools, download them into `assets/audio/`, process loops and loudness, wire buses and sliders, run the silent-button audit. | Every cue is loaded, audible, mixed and mutable. |
-| **M6 QA & polish** | Run the gates in qa-gates.md. Run the scripted playtest and the 60 s performance run. Fix every bug found. Run **Pass P** at least twice after the first all-pass; keep before/after screenshots. `studio.mjs check` must print PASS. | All gates PASS in `QA_REPORT.md`, validator PASS, two polish passes done. |
-| **M7 Ship** | Write the game README/store page, capture screenshots, build the capsule from key art + HTML title, fill credits and licenses, write the changelog, verify the folder runs from a clean static server. | `studio.mjs check` PASS after the final edit; release folder plays from a fresh server. |
+| **M6 QA & polish** | Run the gates in qa-gates.md (use `studio.mjs check . --wip` while gates are open). Run the scripted playtest and the 60 s performance run. Fix every bug found. Run the **three-pass polish protocol** (P1 Readability → P2 Feedback → P3 Character, aaa-craft.md §6.2) after the first all-pass, fill `studio/POLISH_LOG.md` (rows, measurements, P01–P60 checklist) and re-score the ten criteria honestly. `studio.mjs check` must print PASS. | All gates PASS in `QA_REPORT.md`, scorecard average ≥ 4.0 with nothing below 3, polish log complete, validator PASS, no bug above severity 2. |
+| **M7 Ship** | Write the game README/store page, capture screenshots, build the capsule from key art + HTML title, fill credits and licenses, write the changelog, verify the folder runs from a clean static server. Fill the commercial check in `STORE_PAGE.md`; if the game is for sale, write `MARKETING.md` (commercial.md). | `studio.mjs check` PASS after the final edit; release folder plays from a fresh server; limits and revenue honesty stated. |
 
 ### Default asset budget (small team, high finish)
 
 - **2D:** 1 painted or pixel backdrop; 1 hero sprite; 3–4 enemy/prop sprites; 1 pickup; 6–10 VFX (pixelfx or generated sheets); 1 music loop (40–60 s); 1 ambience loop; 8–12 SFX.
 - **3D:** 1 key art for title and capsule; 1 music loop; 1 ambience loop; 8–10 SFX; world built from code and stylized materials; 0–2 generated textures.
+- **Audio fallback:** if the host sound tools refuse or are out of allowance, run `python3 <skill-dir>/scripts/audio_synth.py --set platformer|action|all --out assets/audio` (14–20 original cues; numpy + ffmpeg), label them "synthesized" in the manifest, AUDIO_SHEET and CREDITS, and wire them. Host image tools may cap images per session: spend the budget on the 5–6 most valuable images first and draw trivial pickups/FX in code (disclosed).
 - Keep total runtime downloads under 8 MB (web). Compress images to WebP/PNG-8, audio to 96–128 kbps MP3.
 - More assets do not make it AAA. One asset that is right beats five that are nearly right.
 
@@ -161,7 +163,7 @@ All asset work follows the route order and fallback ladder in [department-map.md
 
 ### AQ3 SOUND: `<mood>`
 1. Fill the cue sheet: id, event, seconds, loop?, gain. Keep the essentials: 1 music loop, 1 ambience loop, UI click/back, every verb, hit, enemy death, pickup, win, lose.
-2. Generate with the sound tools (`make_music`, `make_sound`, `make_voiceover`). Download the MP3s into `assets/audio/` — never hotlink. Watch account limits (music 120 s/day, SFX 30/day).
+2. Generate with the sound tools (`make_music`, `make_sound`, `make_voiceover`). Download the MP3s into `assets/audio/` — never hotlink. Watch account limits (music 120 s/day, SFX 30/day; shared across sessions and may already be spent): call `make_sound` one at a time and try one short `make_music` first. If the tools refuse twice or the allowance is gone, run `python3 <skill-dir>/scripts/audio_synth.py --set platformer|action|all --out assets/audio` (numpy + ffmpeg), label every file "synthesized", and wire the cues.
 3. Process: trim silence, normalize peaks to −1 dBFS, make loops seamless with a short crossfade, keep 96–128 kbps.
 4. Wire buses (master/music/sfx), volumes, mute, pause/resume, and run the silent-button audit in [audio-direction.md](audio-direction.md).
 
@@ -169,7 +171,7 @@ All asset work follows the route order and fallback ladder in [department-map.md
 
 ## AQ3 POLISH — Pass P
 
-**Input:** a playable game. **Output:** a measurably better game, before/after screenshots, updated scores. Run all seven passes in order; do not add features.
+**Input:** a playable game. **Output:** a measurably better game, before/after screenshots, updated scores, rows in `studio/POLISH_LOG.md`. Two manuals work together: the **three-pass protocol** in [aaa-craft.md](aaa-craft.md) §6.2 (P1 Readability → P2 Feedback → P3 Character; the 12 weak-model musts in §6.1 and the P01–P60 checklist in §7) is the main event — one pass per card, screenshot before → name the three worst visible problems → fix only those → screenshot after, no new features. The seven areas below are the sweep list to use inside each pass.
 
 | Pass | Look for | Fix examples |
 |---|---|---|
@@ -181,7 +183,7 @@ All asset work follows the route order and fallback ladder in [department-map.md
 | **P6 Edges** | First 30 s, pause/resume, restart, settings persistence, resize, refresh, rapid clicks, tab switch | Teach in 3 cards, persist settings, guard double clicks, pause audio on blur |
 | **P7 Perf** | FPS drops, frame spikes, memory growth over 60 s, DPR too high | Pool objects, cap particles, DPR ≤ 2, stop loops when hidden, avoid per-frame allocation |
 
-**Rules:** score each area 1–5 before and after (anchors in qa-gates.md). Fix the top 10 by player impact. Re-run the playtest after fixes. Repeat until no area scores below 4. Record before/after screenshots in `docs/` or `studio/`. Keep every change reversible.
+**Rules:** score each area and the ten scorecard criteria 1–5 before and after. Fix the top three visible problems per pass — do not spread thin. Log every pass as a row in `studio/POLISH_LOG.md`, fill the Measurements table and the P01–P60 checklist, re-run the playtest after fixes, re-score honestly in `QA_REPORT.md`, then run `studio.mjs check .` (scorecard average ≥ 4.0, nothing below 3). Keep every change reversible. Stop when the three passes are done — do not gold-plate.
 
 ---
 
@@ -207,11 +209,26 @@ All asset work follows the route order and fallback ladder in [department-map.md
 
 ## AQ3 SHIP
 
-1. `studio.mjs check` is PASS; run the release checklist in [store-and-release.md](store-and-release.md).
-2. Write the game README/store page from the template; include the logline, pillars, how to play, controls table, screenshots, credits and known limits.
+1. `studio.mjs check` is PASS (gates, scorecard ≥ 4.0, polish result recorded); run the release checklist in [store-and-release.md](store-and-release.md).
+2. Write the game README/store page from the template; include the logline, pillars, how to play, controls table, screenshots, credits and known limits. Fill the commercial check in `studio/STORE_PAGE.md` (commercial.md §2).
 3. Capture screenshots: title, core loop, hero moment, results, narrow view. Build a capsule from key art with HTML title text (never bake text into generated art).
 4. Fill `studio/CREDITS.md` and the manifest: every font, library, effect and generated asset with source and license.
 5. Test the folder from a clean static server (no absolute paths, no external requests). Record the final `studio.mjs check` output in QA_REPORT.
+6. If the game is for sale, continue with `AQ3 SELL`: write `studio/MARKETING.md`, the store art and the 14-day calendar. Tell the user plainly that revenue is not guaranteed.
+
+---
+
+## AQ3 SELL
+
+**Input:** a finished game (gates PASS). **Output:** a commercial package with a real chance to earn. Manual: [commercial.md](commercial.md). Revenue is never guaranteed — say so in the report.
+
+1. **Greenlight score** (commercial.md §2): score the idea 0–16. Below 12: name the weak line and reshape before spending more. Write it in `studio/GAME_BRIEF.md` and `studio/STORE_PAGE.md`.
+2. **Store copy**: fill `studio/STORE_PAGE.md` — logline ≤ 15 words, short description ≤ 300 characters, 3–5 fact-backed bullets, 15–20 real tags, controls, price band.
+3. **Store art**: 5 screenshots (first = the hook moment), capsule in every size with the title as type, thumbnail test at 200 px wide. Save to `docs/store/`.
+4. **Trailer and clips**: a 30–60 s trailer (hook in the first 3 s, works muted, captioned) and 5 vertical clips (10–20 s, one recipe each) scripted in `studio/MARKETING.md`; record them from real gameplay with the host video tools or ffmpeg.
+5. **Page**: put the Steam Coming Soon page or itch.io project live (or in draft and tested in a private window); complete AI disclosure and the age questionnaire; set the price.
+6. **Reach**: list 20 real creators in `MARKETING.md` and send the outreach template; start the 14-day calendar; log every post and metric at day 1, 7, 14 and 28.
+7. **Report**: what is live, what was sent, what is unverified, and that revenue depends on the market.
 
 ---
 

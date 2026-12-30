@@ -76,7 +76,7 @@ body {
   image-rendering: crisp-edges;
   touch-action: none;
   background: #070a1c;
-  box-shadow: 0 0 0 1px rgba(126, 148, 235, 0.12), 0 30px 80px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 1px rgba(126, 148, 235, 0.12);
 }
 
 /* ── Layers ───────────────────────────────────────────────────────────────── */
@@ -224,8 +224,7 @@ body {
   place-items: center;
   padding: 18px;
   pointer-events: auto;
-  background: rgba(4, 6, 16, 0.66);
-  backdrop-filter: blur(2px);
+  background: rgba(4, 6, 16, 0.84);
 }
 
 .panel {
@@ -604,9 +603,8 @@ input[type='range']::-moz-range-thumb {
   padding: 6px 12px;
   border-radius: 12px;
   border: 1px solid var(--line-soft);
-  background: rgba(8, 11, 26, 0.66);
+  background: rgba(8, 11, 26, 0.86);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(3px);
 }
 
 .hud-center {

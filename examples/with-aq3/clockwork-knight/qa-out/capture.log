@@ -1,0 +1,60 @@
+{
+  "url": "http://127.0.0.1:3099/index.html",
+  "when": "2026-12-30T00:41:21.067Z",
+  "readyWallMs": 176,
+  "readyPerfNowMs": 180,
+  "titleFramesDiffer": true,
+  "titleFrameHashes": [
+    "0432b0a0436e",
+    "5e49f106e3f0"
+  ],
+  "startHint": "Space — jump. Hold for height.",
+  "hero": {
+    "floor": 2,
+    "x": 351,
+    "dashCd": 0.08,
+    "dead": false
+  },
+  "escapement": {
+    "floor": 9,
+    "musicIntensity": 1,
+    "musicCutoff": 19618
+  },
+  "winResults": {
+    "time": "0:07.0",
+    "shards": "1 / 12",
+    "rank": "Gold cog",
+    "best": "0:07.0",
+    "next": "Next: every shard — 1 / 12",
+    "bar": "8%",
+    "newBestShown": true,
+    "focus": "Play again"
+  },
+  "loseResults": {
+    "time": "0:00.4",
+    "rank": "Tower fell",
+    "next": "Next: reach the bell — floor 7 of 12",
+    "newBestHidden": true,
+    "focus": "Play again"
+  },
+  "titleBestChip": "Best 0:07.0 · 1/12 shards",
+  "narrow": {
+    "overflowX": false,
+    "overflowY": false,
+    "jump": {
+      "w": 82,
+      "h": 82
+    },
+    "focus": "BODY"
+  },
+  "reducedTitle": {
+    "htmlClass": true,
+    "glintDisplay": "none",
+    "glintAnimation": "none"
+  },
+  "reducedPlay": {
+    "state": "play",
+    "classOn": true
+  },
+  "errors": []
+}

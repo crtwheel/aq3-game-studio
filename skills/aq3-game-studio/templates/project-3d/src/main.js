@@ -1,4 +1,4 @@
-// main.js — Sun Skiff, the AQ-3 3D starter game.
+// main.js — the AQ-3 3D starter game.
 // Extend this file: edit TUNING and PAL, change the islands and shards, add verbs and rules.
 // Architecture: boot → title → howto → play ⇄ pause → settings → results → play | title.
 
@@ -126,8 +126,8 @@ const SHARD_POSITIONS = [
 
 const BEACON = { x: 0, y: 0, z: 0 };
 
-const SAVE_KEY = 'aq3.starter3d.save.v1';
-const SETTINGS_KEY = 'aq3.starter3d.settings.v1';
+const SAVE_KEY = 'aq3.{{SLUG}}.save.v1';
+const SETTINGS_KEY = 'aq3.{{SLUG}}.settings.v1';
 
 // ── Small helpers ────────────────────────────────────────────────────────────
 

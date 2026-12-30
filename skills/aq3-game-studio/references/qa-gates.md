@@ -4,7 +4,7 @@
 
 QA is not a vibe. It is evidence. You pass a gate only when you ran or saw the evidence and wrote it into `studio/QA_REPORT.md`. `studio.mjs check` reads that file mechanically; the rest of this manual tells you how to produce evidence a player would trust.
 
-Related: `SKILL.md` (Constitution 8 and 10), `pipeline.md` (M6, task cards), `game-feel.md` (feel checklist), `art-direction.md` (art review), `ui-ux.md` (screen and a11y checklists), `2d-web-playbook.md` / `3d-web-playbook.md` (the `window.__aq3` test hook), `weak-model-protocol.md` (small-model loop).
+Related: `SKILL.md` (Constitution 8 and 10), `pipeline.md` (M6, task cards), `game-feel.md` (feel checklist), `art-direction.md` (art review), `aaa-craft.md` (presentation anchors, three-pass polish protocol, P01–P60 checklist), `commercial.md` (market check, G8 context), `ui-ux.md` (screen and a11y checklists), `2d-web-playbook.md` / `3d-web-playbook.md` (the `window.__aq3` test hook), `weak-model-protocol.md` (small-model loop).
 
 ## 1. The QA contract: `studio/QA_REPORT.md`
 
@@ -26,7 +26,7 @@ This file is required and its format is fixed. It must contain:
 
 2. The sections `## Verified`, `## Partial`, `## Unverified` and `## Bugs` (lists; say "None" rather than deleting a section).
 
-3. `studio.mjs check` fails when a gate row is missing, its status is not `PASS`, or its evidence is shorter than 8 characters. The validator only reads the table; it cannot judge whether the evidence is true. That part is on you.
+3. `studio.mjs check` fails when a gate row is missing, its status is not `PASS`, its evidence is shorter than 8 characters, or the Scorecard below averages under 4.0. While gates are still open (or doc tokens are unfilled) run `studio.mjs check . --wip`: open PENDING/FAIL gates and scorecard gaps become warnings, while placeholders, bad manifests, external URLs and tokens in runtime files still fail. The validator only reads the files; it cannot judge whether the evidence is true. That part is on you.
 
 Template (copy it, then replace the evidence):
 
@@ -91,12 +91,14 @@ Mark a gate PASS only when every line is true. Evidence goes in the table, not i
 - Screenshots at real game size (not zoomed in a code editor): first impression in 3 seconds says what the game is.
 - Every visible asset matches `ART_BIBLE.md` (palette, line or edge rule, light direction, UI style). No mixels, no default engine materials, no unstyled system buttons.
 - No placeholders: no flat debug boxes, "lorem", "TODO", "image", broken images, default fonts mixed with styled ones, browser focus rings on custom buttons without a designed focus style.
+- Presentation anchors A1, A2 and A8 exist (designed wordmark, live title, store-ready key art) and the aaa-craft.md checklist score is recorded (MUST items done or gaps listed under Known limits).
 - UI overlays sit on the game palette and stay readable over the busiest gameplay frame.
 
 **G4 Game feel**
 - Every input produces a visible or audible reaction on the same frame or the next (well under 100 ms).
 - Feel checklist from `game-feel.md` is ticked: input buffer, coyote time or forgiveness, hit-stop or shake on impact, feedback for hit/hurt/pickup, no unfair deaths.
 - Tuning numbers are recorded in `TECHNICAL_PLAN.md` or the design (speed, cooldowns, i-frames, shake cap).
+- The 12 weak-model musts (aaa-craft.md §6.1) are done or listed under Known limits; the results ritual, scene wipes and UI sounds were verified in the three-pass protocol (`POLISH_LOG.md`).
 - Controls are listed in the how-to-play screen and match the real bindings.
 
 **G5 Audio**
@@ -206,6 +208,16 @@ Then finish the loop by hand or with a second script: lose once (stand still or 
 
 If Playwright is not installed and the host has a browser tool, perform the same steps through it (open, screenshot, press keys, click, evaluate `window.__aq3.state`, resize) and paste the returned values into the QA report. Never write "playtest passed" without a recorded result.
 
+**Browser QA troubleshooting (read this if the browser will not start).** A bare cloud VM often has no Chromium and no system libraries (libnss3, libglib, libatk, libgbm…), only `apt-get` without sudo. In this order:
+
+1. Use the host's browser tool or preview if you have one (serve the game over HTTP: `node <skill-dir>/scripts/studio.mjs serve . --port 3000 --host 0.0.0.0`).
+2. Hosted preview links may return 403 "Preview unavailable" until the host shows the dev server again; `http://127.0.0.1` may be blocked inside a hosted browser. Do not burn an hour on a blocked preview: tell the user the preview is blocked, or move to step 3.
+3. Install Playwright locally (`npm i playwright@1.49.1` in a sibling folder such as `.qa-tools/`, never inside the shipped game) and run `npx playwright install chromium`. If Chromium fails to start, run `ldd <chromium binary> | grep "not found"`. Without sudo: `apt-get update -o Dir::State::lists=<private dir>`, resolve dependencies with `apt-cache depends --recurse`, then `apt-get download` + `dpkg-deb -x` each package into a private `sysroot/` and launch with `LD_LIBRARY_PATH=<sysroot>/usr/lib/x86_64-linux-gnu:…`. If screenshots show **no text**, there are no fonts: point `FONTCONFIG_FILE` at a small config that maps `sans-serif`/`system-ui`/`monospace` to DejaVu or Liberation in the sysroot.
+4. Record the exact launch command in the QA report so the next pass can re-run it.
+5. Only if no browser path exists after all of the above: mark G1/G2/G6/G7 as open (`PENDING`) with the exact reason, write what was checked statically (syntax, `check --wip`, manifest, served files), and say "browser verification blocked" in the report. Never invent screenshots or evidence.
+
+`studio.mjs doctor` reports whether a local Chromium was found.
+
 ## 4. Manual test matrix
 
 Run every row relevant to the game's inputs; log the result and one piece of evidence:
@@ -236,7 +248,7 @@ Run every row relevant to the game's inputs; log the result and one piece of evi
 
 ## 6. The AQ-3 scorecard
 
-Score 1–5 after the gates pass. **Release threshold: no criterion below 3, average at least 4.0.** Anything below is a bug; add it to `## Bugs` and fix it or list it as a known limit.
+Score 1–5 after the gates pass. **Release threshold: no criterion below 3, average at least 4.0.** Anything below is a bug; add it to `## Bugs` and fix it or list it as a known limit. Write the scores as a `## Scorecard` table plus an `**Average: N.N / 5**` line in `studio/QA_REPORT.md` (the template has both); `studio.mjs check` reads them — a missing scorecard is a warning, an average under 4.0 or any score under 3 is a failure.
 
 | Criterion | 1 — Reject | 3 — Shippable | 5 — Memorable |
 | --- | --- | --- | --- |
@@ -280,10 +292,11 @@ Act on the top fixes, then re-run the affected gates. A review that finds nothin
 | S4 Polish | Small delight gaps | Chime could be brighter, shadow offset | Fix if cheap; otherwise backlog |
 
 Sign-off rules for `AQ3 SHIP`:
-- All nine gate rows are `PASS` with real evidence, and `studio.mjs check` prints PASS.
+- All nine gate rows are `PASS` with real evidence, and `studio.mjs check` prints PASS (it also reads the scorecard).
 - Scorecard average ≥ 4.0, no criterion below 3.
 - Zero open S1/S2 bugs; S3 bugs are fixed or listed under known limits in the README.
-- Two additional polish passes happened after the first time all gates passed (M6). Record what each pass fixed.
+- The three-pass polish protocol in aaa-craft.md ran after the first time all gates passed (at minimum two recorded passes), with a row, the Measurements table and the P01–P60 checklist in `studio/POLISH_LOG.md`; MUST items are done or listed under Known limits.
+- The commercial check (commercial.md §2) and the release files named there (`studio/STORE_PAGE.md`, `studio/MARKETING.md`) are filled, or the report says plainly why the game is free / not for sale.
 - `Verified`, `Partial` and `Unverified` are honest and specific.
 
 ## 9. End-of-pass report format
@@ -306,6 +319,7 @@ Next top task: <one line>.
 - [ ] A scripted playtest ran against the running build with zero console/request errors, and its JSON output or transcript is saved (`qa-out/playtest.json`).
 - [ ] Pause, resume, lose, win, restart, reload persistence, rapid input and resize were all exercised and recorded.
 - [ ] Screenshots at 1440×900 and 500×693 were taken after the last change and reviewed against `ART_BIBLE.md`.
-- [ ] The scorecard is filled with evidence; average ≥ 4.0 and nothing below 3 (or the gap is a listed known limit).
+- [ ] The scorecard is filled with evidence in QA_REPORT.md; average ≥ 4.0 and nothing below 3 (or the gap is a listed known limit).
+- [ ] `studio/POLISH_LOG.md` has the three pass rows, the Measurements table and the P01–P60 checklist (MUST items done or listed under Known limits).
 - [ ] `studio.mjs check` prints PASS, and no S1/S2 bug is open.
 - [ ] The end-of-pass report lists what is verified, partial and unverified.

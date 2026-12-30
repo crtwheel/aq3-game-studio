@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SKILL_DIR = path.resolve(HERE, '..');
 const TEMPLATES = path.join(SKILL_DIR, 'templates');
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const THREE_VERSION = '0.170.0';
 
 const TEXT_EXT = new Set(['.md', '.html', '.css', '.js', '.mjs', '.json', '.txt', '.svg', '.webmanifest', '.yml', '.yaml']);
@@ -72,9 +72,10 @@ function fillTokens(file, tokens) {
 // ---------------------------------------------------------------- new
 function cmdNew(args) {
   const target = path.resolve(args._[0] || '');
-  if (!args._[0]) { console.error('Usage: studio.mjs new <dir> [--2d|--3d] [--title "My Game"] [--force]'); process.exit(1); }
-  const is3d = Boolean(args['3d']) && !args['2d'];
-  const kind = is3d ? '3d' : '2d';
+  if (!args._[0]) { console.error('Usage: studio.mjs new <dir> [--2d|--platformer|--3d] [--title "My Game"] [--force]'); process.exit(1); }
+  const is3d = Boolean(args['3d']) && !args['2d'] && !args['platformer'];
+  const isPlatformer = Boolean(args['platformer']) && !args['2d'] && !args['3d'];
+  const kind = is3d ? '3d' : isPlatformer ? 'platformer' : '2d';
   const starter = path.join(TEMPLATES, `project-${kind}`);
   if (!fs.existsSync(starter)) { console.error(`Starter template missing: ${starter}`); process.exit(1); }
   if (fs.existsSync(target) && fs.readdirSync(target).length && !args.force) {
@@ -84,17 +85,20 @@ function cmdNew(args) {
   const slug = slugify(path.basename(target));
   const tokens = {
     TITLE: title, SLUG: slug, DATE: today(),
-    STACK: is3d ? 'Three.js (WebGL2)' : 'Canvas 2D (480x270)',
+    STACK: is3d ? 'Three.js (WebGL2)' : isPlatformer ? 'Canvas 2D platformer (480x270)' : 'Canvas 2D (480x270)',
   };
   copyDir(starter, target);
   copyDir(path.join(TEMPLATES, 'studio'), path.join(target, 'studio'));
-  fs.copyFileSync(path.join(TEMPLATES, 'README.md'), path.join(target, 'README.md'));
+  const readmeSrc = fs.existsSync(path.join(starter, 'README.md')) ? path.join(starter, 'README.md') : path.join(TEMPLATES, 'README.md');
+  fs.copyFileSync(readmeSrc, path.join(target, 'README.md'));
   for (const f of walk(target, new Set())) fillTokens(f, tokens);
+  const cli = path.join(HERE, 'studio.mjs');
   console.log(C.green(`Created ${kind.toUpperCase()} project: ${target}`));
   console.log(`  Title: ${title}   Slug: ${slug}   Date: ${tokens.DATE}`);
-  console.log('  Next:');
-  if (is3d) console.log('    1. node ' + path.relative(target, path.join(HERE, 'studio.mjs')) + ' add three   (vendors Three.js ' + THREE_VERSION + ' into vendor/)');
-  console.log('    ' + (is3d ? '2' : '1') + '. node ' + path.relative(target, path.join(HERE, 'studio.mjs')) + ' serve . --port 3000');
+  console.log(`  Starter: ${kind}   Save keys: aq3.${slug}.save.v1 / aq3.${slug}.settings.v1`);
+  console.log('  Next (studio CLI: ' + cli + '):');
+  if (is3d) console.log('    1. node "' + cli + '" add three   (vendors Three.js ' + THREE_VERSION + ' into vendor/)');
+  console.log('    ' + (is3d ? '2' : '1') + '. node "' + cli + '" serve . --port 3000');
   console.log('    ' + (is3d ? '3' : '2') + '. Read studio/STATE.md and fill studio/GAME_BRIEF.md first.');
 }
 
@@ -199,6 +203,7 @@ function cmdCheck(args) {
   const fails = [], warns = [], notes = [];
   const fail = (code, msg) => fails.push({ code, msg });
   const warn = (code, msg) => warns.push({ code, msg });
+  const wip = Boolean(args.wip);
 
   if (!fs.existsSync(path.join(root, 'index.html'))) { console.error(`Not a game folder (no index.html): ${root}`); process.exit(1); }
 
@@ -212,12 +217,16 @@ function cmdCheck(args) {
   const indexFile = path.join(root, 'index.html');
   const indexSrc = read(indexFile);
 
-  // 1. tokens
+  // 1. tokens (runtime files always fail; docs and README may stay open under --wip)
   for (const f of allFiles) {
     if (!isText(f)) continue;
     const src = read(f);
     const m = src.match(/\{\{[^{}\n]{1,60}\}\}/g);
-    if (m) fail('TOKEN', `${rel(root, f)} still has unfilled tokens: ${[...new Set(m)].slice(0, 6).join(', ')}${m.length > 6 ? ' …' : ''}`);
+    if (!m) continue;
+    const r = rel(root, f);
+    const isDoc = /\.md$/i.test(f) || r.startsWith('studio/');
+    const msg = `${r} still has unfilled tokens: ${[...new Set(m)].slice(0, 6).join(', ')}${m.length > 6 ? ' …' : ''}`;
+    if (wip && isDoc) warn('TOKEN', msg); else fail('TOKEN', msg);
   }
 
   // 2. placeholders in shipped files
@@ -300,8 +309,11 @@ function cmdCheck(args) {
       fail('UNREGISTERED', `${where} references ${p}, but it is not in assets/manifest.json${fs.existsSync(path.join(root, p)) ? '' : ' (and the file does not exist)'}`);
     }
   }
+  const allCode = codeStrings.map((c) => c.src).join('\n') + '\n' + indexSrc;
+  const quotedId = (s) => allCode.includes(`'${s}'`) || allCode.includes(`"${s}"`) || allCode.includes('`' + s + '`');
   for (const [p, id] of manifestPaths) {
     if (!referenced.has(p) && p !== 'assets/manifest.json') {
+      if (quotedId(id)) continue; // loaded by manifest id, e.g. assets.sprite('hero') / audio.sfx('hit')
       const isAudio = /\.(mp3|ogg|wav|m4a)$/i.test(p);
       warn('UNUSED_ASSET', `asset "${id}" (${p}) is not referenced by path in runtime code${isAudio ? ' (audio may be loaded by id — confirm it is wired)' : ''}`);
     }
@@ -335,16 +347,40 @@ function cmdCheck(args) {
       const g = 'G' + i;
       const r = rows.get(g);
       if (!r) fail('QA_GATE', `QA_REPORT.md has no table row for ${g}`);
-      else if (r.status !== 'PASS') fail('QA_GATE', `${g} is ${r.status || 'empty'}, not PASS`);
-      else if (r.evidence.length < 8) fail('QA_GATE', `${g} is PASS but has no evidence (need 8+ characters)`);
+      else if (r.status !== 'PASS') {
+        const msg = `${g} is ${r.status || 'empty'}, not PASS`;
+        if (wip && (r.status === 'PENDING' || r.status === 'FAIL')) warn('QA_GATE', msg + ' (--wip: open gates do not fail yet)');
+        else fail('QA_GATE', msg);
+      } else if (r.evidence.length < 8) fail('QA_GATE', `${g} is PASS but has no evidence (need 8+ characters)`);
     }
     for (const sec of ['Verified', 'Partial', 'Unverified']) {
       if (!new RegExp(`^##\\s+${sec}\\b`, 'mi').test(qa)) warn('QA_REPORT', `QA_REPORT.md has no "## ${sec}" section`);
     }
+    // scorecard (qa-gates.md §6): release needs average >= 4.0 and no criterion below 3
+    const avgM = qa.match(/Average:\s*\**\s*([0-9]+(?:\.[0-9]+)?)\s*\/\s*5/i);
+    const lowCrit = [];
+    const scStart = qa.search(/^##\s+Scorecard\b/mi);
+    if (scStart >= 0) {
+      const scBody = qa.slice(scStart).split(/^##\s+/m).slice(1).join('\n## ');
+      const scOnly = scBody.split(/\n##\s+/)[0] || '';
+      for (const line of scOnly.split(/\r?\n/)) {
+        const m = line.match(/^\|\s*([^|*\s][^|]*?)\s*\|\s*([0-5](?:\.[0-9])?)\s*(?:\/\s*5)?\s*\|/);
+        if (m) { const v = Number(m[2]); if (v < 3) lowCrit.push(`${m[1].trim()} ${v}/5`); }
+      }
+    }
+    if (!avgM) warn('QA_SCORECARD', 'QA_REPORT.md has no scorecard average ("Average: N.N / 5", qa-gates.md §6); run the scorecard before sign-off');
+    else {
+      const avg = Number(avgM[1]);
+      if (avg < 4.0 || lowCrit.length) {
+        const msg = `scorecard average ${avg.toFixed(1)}/5${lowCrit.length ? `, below 3: ${lowCrit.join(', ')}` : ''} — sign-off needs average >= 4.0 and no criterion below 3`;
+        if (wip) warn('QA_SCORECARD', msg + ' (--wip)'); else fail('QA_SCORECARD', msg);
+      }
+    }
   }
+  if (!fs.existsSync(path.join(docsDir, 'POLISH_LOG.md'))) warn('POLISH_LOG', 'studio/POLISH_LOG.md is missing (record the three-pass polish protocol from aaa-craft.md)');
 
   // 9. heuristics (warnings only)
-  const allCode = codeStrings.map((c) => c.src).join('\n') + '\n' + indexSrc;
+  if (/aq3\.starter|Star Gather|Sun Skiff|A tiny starter world|AQ-3 starter ·|a small AQ-3 starter/i.test(allCode)) warn('STARTER_TEXT', 'runtime files still contain starter demo text or keys (starter2d/3d, "Star Gather", "Sun Skiff", "A tiny starter world"); replace them');
   if (!/reducedMotion|prefers-reduced-motion/.test(allCode)) warn('A11Y', 'no reduced-motion handling found in runtime code');
   if (!/localStorage/.test(allCode)) warn('SAVE', 'no localStorage use found (best score / settings should persist)');
   if (!/pointerdown|touchstart|pointermove/.test(allCode)) warn('INPUT', 'no pointer/touch handlers found in runtime code');
@@ -369,6 +405,16 @@ function cmdCheck(args) {
 }
 
 // ---------------------------------------------------------------- doctor
+function findBrowser() {
+  const home = os.homedir();
+  const candidates = [
+    path.join(home, '.cache/ms-playwright'), '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable',
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    path.join(process.cwd(), '.qa-tools'), path.join(process.cwd(), 'node_modules', 'playwright'),
+  ];
+  for (const c of candidates) { try { if (fs.existsSync(c)) return c.replace(home, '~'); } catch { /* keep looking */ } }
+  return null;
+}
 function cmdDoctor() {
   const has = (bin, argv) => { try { const r = spawnSync(bin, argv, { encoding: 'utf8', timeout: 15000 }); return r.status === 0 ? (r.stdout || '').trim().split('\n')[0].trim() : null; } catch { return null; } };
   const line = (label, value, ok) => console.log(`  ${(ok ? C.green('OK  ') : C.yellow('MISS'))} ${label.padEnd(22)} ${value || ''}`);
@@ -385,6 +431,8 @@ function cmdDoctor() {
   line('ffmpeg', ff || 'not found — audio trim/loop/normalize steps are skipped', Boolean(ff));
   const gitv = has('git', ['--version']);
   line('git', gitv || 'not found (optional)', Boolean(gitv));
+  const browser = findBrowser();
+  line('browser (QA)', browser || 'no local Chromium found — use your host browser tool, or install Playwright (qa-gates.md §3)', Boolean(browser));
 
   console.log(C.bold('\n  Specialist skills found on this machine'));
   const home = os.homedir();
@@ -416,9 +464,10 @@ if (!cmd || cmd === 'help' || cmd === '--help' || cmd === '-h') {
   console.log(`AQ-3 Game Studio CLI v${VERSION}
 Usage:
   studio.mjs doctor                       check tools and specialist skills on this machine
-  studio.mjs new <dir> --2d|--3d [--title "Name"] [--force]
+  studio.mjs new <dir> --2d|--platformer|--3d [--title "Name"] [--force]
   studio.mjs add three [dir] [--version ${THREE_VERSION}]
-  studio.mjs check [dir] [--json]         release gate (docs, manifest, placeholders, QA rows)
+  studio.mjs check [dir] [--json] [--wip]  release gate (docs, manifest, placeholders, QA rows, scorecard)
+                                          --wip: open PENDING/FAIL gates and scorecard gaps warn instead of fail
   studio.mjs serve [dir] [--port 3000] [--host 0.0.0.0]
   studio.mjs board [dir]                  task board progress`);
 } else if (cmd === 'new') cmdNew(args);

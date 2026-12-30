@@ -7,7 +7,7 @@ You are the director. You decide what the game needs, brief the specialist, judg
 
 ## 1. Discover what exists (once per session)
 
-1. `node <skill-dir>/scripts/studio.mjs doctor` — lists installed specialist skills, Node, Python (Pillow, numpy), ffmpeg and git.
+1. `node <skill-dir>/scripts/studio.mjs doctor` — lists installed specialist skills, Node, Python (Pillow, numpy), ffmpeg, git and a local Chromium for browser QA. If browser QA is blocked, use the troubleshooting box in qa-gates.md §3.
 2. Look at your own tool list: is there an image generator, a music / sound-effect / voiceover tool, a video editor, a PDF or slides tool, a browser preview, subagents?
 3. Record the routes in `studio/STATE.md`, e.g. `Routes: image=host image tool; music/sfx=host sound tools; fx=pixelfx; video=None`.
 4. If a specialist skill is listed as installed, read its `SKILL.md` before using it. Do not guess its commands.
@@ -31,7 +31,7 @@ You are the director. You decide what the game needs, brief the specialist, judg
 | VFX / animation | Every event feels physical | FX sheets or live pixelfx, particles, trails, hit flashes | `pixelfx`, generated FX sheets, procedural motion | Each effect is wired, timed, layered and credited |
 | 3D models and worlds | Solid, readable, performant worlds | Meshes, materials, sky, light, environment set pieces | `blender-modeling` (+ materials / workflow skills), code-built geometry | Silhouettes read at play distance; draw-call and frame budgets hold |
 | Audio | Every screen and verb has a voice | Music + ambience loops, SFX, UI cues, voice | music / sound-effect / voice tools | Cue sheet complete; silent-button audit clean; mix has headroom |
-| Engineering | A build that never embarrasses the game | Loop, states, input, save, audio manager, test hooks | 2d / 3d / godot playbooks, starter | Zero console errors; playtest passes; 60 fps target met |
+| Engineering | A build that never embarrasses the game | Loop, states, input, save, audio manager, test hooks | 2d / 3d / godot playbooks, starters (`--2d`, `--platformer`, `--3d`) | Zero console errors; playtest passes; 60 fps target met |
 | UI/UX and accessibility | Interface that feels part of the world | Screens, HUD, copy, settings, touch, focus states | ui-ux.md, frontend design skill | Narrow and desktop look intentional; keyboard, touch, reduced motion work |
 | Level and encounter design | Pacing that teaches and surprises | Order of enemies/levels, encounter waves, tutorial beats | game-feel.md, recipes | First 30 s teach; difficulty climbs; no unfair deaths |
 | QA and playtest | Evidence, not opinions | Gate table, screenshots, perf numbers, bug list | qa-gates.md, scripted browser tests, fresh reviewer | G0–G8 PASS with evidence; validator PASS |
@@ -73,7 +73,15 @@ Use when a 3D game needs real modelled set pieces the code-built starter cannot 
 
 ### Sound tools (`make_music`, `make_sound`, `make_voiceover`)
 
-Host tools that return MP3 links. Account limits: music 120 seconds per day, 30 sound effects per day, 2,000 voiceover characters per day. Always download into `assets/audio/` and register each file. Prompt with genre, mood, instruments and tempo — never an artist or song name. Details and processing commands: [audio-direction.md](audio-direction.md).
+Host tools that return MP3 links. Account limits: music 120 seconds per day, 30 sound effects per day, 2,000 voiceover characters per day. Limits are shared across sessions and may already be spent: call `make_sound` one at a time (batching trips a per-minute limit) and try one short `make_music` call first. Always download into `assets/audio/` and register each file. Prompt with genre, mood, instruments and tempo — never an artist or song name.
+
+**If the tools refuse twice or the allowance is gone, run the shipped fallback from the game folder:**
+
+```bash
+python3 <skill-dir>/scripts/audio_synth.py --set platformer --out assets/audio    # or --set action | all
+```
+
+It needs only numpy and ffmpeg and writes 14–20 original cues with seamless loops (music 38.4 s, ambience 8 s, 12–18 SFX). Label every file `synthesized: scripts/audio_synth.py` in the manifest, AUDIO_SHEET and CREDITS, then wire the cues. Never leave M5 silent. Details and processing commands: [audio-direction.md](audio-direction.md).
 
 ### Video, document and design tools
 
@@ -93,22 +101,25 @@ For parallel production work (independent modules, asset batches, an independent
 | VFX | pixelfx library or act | generated 2×2 sheet → key → sheet player | procedural particles + light flashes | none needed |
 | 3D model or set piece | `blender-modeling` | code-built geometry (starter helpers) | CC0 asset with recorded license and URL | primitive shapes are greybox, not final |
 | Texture | host image tool (tileable, no text) | procedural CanvasTexture | vertex colours and shading only | never bake words into textures |
-| Music | `make_music` | CC0 / licensed track recorded in manifest | procedural Web Audio loop, named "synthesized" | state the limit |
-| SFX | `make_sound` | CC0 / licensed sound recorded in manifest | procedural Web Audio synth, named "synthesized" | state the limit |
+| Music | `make_music` | CC0 / licensed track recorded in manifest | `scripts/audio_synth.py --set platformer|action|all --out assets/audio` (numpy + ffmpeg) | procedural Web Audio loop, named "synthesized" |
+| SFX | `make_sound` | CC0 / licensed sound recorded in manifest | same `scripts/audio_synth.py` (12–18 cues, seam-wrapped) | procedural Web Audio synth, named "synthesized" |
 | Voice | `make_voiceover` | on-screen text only | — | — |
 | Trailer | host video editor | ffmpeg from captured frames + music | — | — |
 
 **Two strikes rule:** if a route fails twice on the same asset, move down one rung, record the new route in STATE and manifest, and continue. Never leave the asset slot empty.
+
+**Host tool limits are real.** Image generators can cap images per session (5–6 is common). Budget the most valuable images first — plate, key art, hero, main hazard, pickup — and draw trivial pickups and simple FX in code, disclosed in the manifest. Sound allowances are shared across sessions and may already be spent (see the audio fallback above). When a refusal comes, take the fallback ladder at once; do not spend ten turns retrying.
 
 ## 5. The colour-key pipeline (host image tool → game sprite)
 
 Use this when you generate sprites with a host image tool instead of `generate2dsprite`:
 
 1. **Prompt:** single subject, view and pose, "flat solid pure magenta background (#FF00FF) everywhere around the figure, no ground, no cast shadow, no text, no watermark, crisp pixel clusters", plus the style line from ART_BIBLE.
-2. **Key and finish:** run the key tool so magenta becomes alpha, edges are despilled, the sprite is trimmed, resized (premultiplied) to its display height, alpha thresholded and quantized to a small palette:
-   `python <skill-dir>/scripts/media_prep.py key --input raw.jpg --output assets/img/keeper.png --height 46 --colors 24`
-   Add `--soft` for glows and flames. Use `--height` = the sprite's real size in the logical game resolution.
-3. **Plate:** `python <skill-dir>/scripts/media_prep.py plate --input raw.jpg --output assets/img/arena.png --width 480 --height 270 --colors 32 --dither`
+2. **Key and finish:** the key tool takes a positional input and `-o`; it removes the magenta background, despills edges, trims, resizes (premultiplied) to its display height, thresholds alpha and quantizes to a small palette:
+   `python <skill-dir>/scripts/media_prep.py key raw.png -o assets/img/keeper.png --height 46 --colors 24`
+   Add `--soft` for glows and flames. Use `--height` = the sprite's real size in the logical game resolution. If pink pixels survive in the plume or highlights (magenta blended into the subject), run a 15-line Pillow pre-pass first: replace pixels with R > 140 and B > 0.72·G by pure `#FF00FF`, save, then key again.
+3. **Plate:** `python <skill-dir>/scripts/media_prep.py plate raw.png -o assets/img/arena.png --width 480 --height 270 --colors 40`
+   `--dither` is only for smooth painted plates; at 32 colours on a busy AI painting it produced 1-px speckle, so use 40 colours and skip `--dither` when in doubt. Other flags: `--anchor center|top|left`, `--preview sheet.png`.
 4. **Review at game size** on the real background (preview sheet on an indigo/dark panel), never at 4× zoom in isolation. Reject: magenta fringe, holes inside the body, chopped limbs, mixed perspective, palette drift, baked text.
 5. **Register** in `assets/manifest.json` with the raw prompt and the processing you applied.
 

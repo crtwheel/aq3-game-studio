@@ -17,13 +17,14 @@
   .tag { display:inline-block; font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); border:1px solid var(--line); border-radius:999px; padding:4px 12px; margin-bottom:18px; }
   h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: 1.6rem; margin: 44px 0 6px; }
   .sub { color: var(--muted); margin: 0 0 18px; font-size: .95rem; }
-  .grid { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
   .card { background: linear-gradient(180deg, #1b1f45 0%, #151833 100%); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
   .card img { width:100%; aspect-ratio: 16 / 10; object-fit: cover; display:block; background:#0d0f22; }
   .card .body { padding: 16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
   .card h3 { margin:0; font-size:1.2rem; }
-  .badge { font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; padding:3px 8px; border-radius:6px; margin-left:8px; vertical-align:middle; }
+  .badge { font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; padding:3px 8px; border-radius:6px; margin-left:8px; vertical-align:middle; white-space:nowrap; }
   .with { background: rgba(39,194,182,.16); color:#7ff0e6; border:1px solid rgba(39,194,182,.4); }
+  .test { background: rgba(255,179,71,.16); color:#ffd28f; border:1px solid rgba(255,179,71,.45); }
   .without { background: rgba(255,138,107,.14); color:#ffb09b; border:1px solid rgba(255,138,107,.4); }
   .card p { margin:0; color:var(--muted); font-size:.93rem; }
   .actions { margin-top:auto; display:flex; gap:10px; flex-wrap:wrap; padding-top:6px; }
@@ -44,11 +45,11 @@
   <header>
     <div class="tag">AQ-3 Game Studio · local showcase</div>
     <h1>Games built with <span>AQ-3</span> — and the same ideas without it.</h1>
-    <p>Two finished browser games built by agents using the AQ-3 Game Studio skill, next to one-pass baselines of the same concepts. Everything runs offline from this folder; no accounts, no network calls at runtime.</p>
+    <p>Three finished browser games built by agents using the AQ-3 Game Studio skill, next to one-pass baselines of the first two concepts. The third is the cold small-model test run: one line in, a complete game out, then a craft upgrade pass. Everything runs offline from this folder; no accounts, no network calls at runtime.</p>
   </header>
 
   <h2>With AQ-3</h2>
-  <p class="sub">Extended from the skill's starters: generated art and audio, full screen sets, studio documents, browser QA and nine gates passed with evidence.</p>
+  <p class="sub">Extended from the skill's three starters: generated or synthesised art and audio, full screen sets, studio documents, browser QA, nine gates passed with evidence, and a 4.0/5 polish scorecard.</p>
   <div class="grid">
     <article class="card">
       <img src="docs/media/emberwake-title.webp" alt="Emberwake title screen with key art of the Lantern Keeper and the Last Ember">
@@ -73,6 +74,20 @@
           <a class="btn primary" href="examples/with-aq3/skyshard/index.html">Play Skyshard</a>
           <a class="btn ghost" href="examples/with-aq3/skyshard/studio/QA_REPORT.md">QA report</a>
           <a class="btn ghost" href="examples/with-aq3/skyshard/README.md">Readme</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="examples/with-aq3/clockwork-knight/docs/screenshots/01-title.webp" alt="Clockwork Knight title screen: a tiny knight in front of a glowing clock tower">
+      <div class="body">
+        <h3>Clockwork Knight <span class="badge test">2D platformer · cold test run</span></h3>
+        <p>One line to a builder with only the weak-model load order: a tiny knight climbs 12 collapsing clock-tower rooms with jump, air dash, crumbles, lifts and 12 shards. First pass 3.6/5; one polish pass with the new craft manual raised it to 4.0/5.</p>
+        <p>A/D or arrows move · Space jump (hold for height) · Shift dash · Esc pause · touch controls on narrow screens.</p>
+        <div class="actions">
+          <a class="btn primary" href="examples/with-aq3/clockwork-knight/index.html">Play Clockwork Knight</a>
+          <a class="btn ghost" href="examples/with-aq3/clockwork-knight/studio/QA_REPORT.md">QA report</a>
+          <a class="btn ghost" href="examples/with-aq3/clockwork-knight/studio/POLISH_LOG.md">Polish log</a>
+          <a class="btn ghost" href="examples/with-aq3/clockwork-knight/README.md">Readme</a>
         </div>
       </div>
     </article>
@@ -103,24 +118,25 @@
     </article>
   </div>
 
-  <h2>Starters and docs</h2>
-  <p class="sub">The skill ships two starters that agents extend (<code>studio.mjs new my-game --2d</code> or <code>--3d</code>). Start here, then read the comparison and the limits.</p>
-  <div class="cards">
-    <div class="links">
-      <a class="btn ghost" href="skills/aq3-game-studio/SKILL.md">SKILL.md</a>
-      <a class="btn ghost" href="docs/with-vs-without.md">With vs without</a>
-      <a class="btn ghost" href="docs/known-limitations.md">Known limitations</a>
-      <a class="btn ghost" href="README.md">Repository readme</a>
-      <a class="btn ghost" href="examples/README.md">Examples guide</a>
-      <a class="btn ghost" href="CHANGELOG.md">Changelog</a>
-    </div>
+  <h2>Starters, manuals and docs</h2>
+  <p class="sub">The skill ships three starters (<code>studio.mjs new my-game --2d</code>, <code>--3d</code> or <code>--platformer</code>) and two manuals added in 1.1: <code>aaa-craft.md</code> for polish that makes it feel like a real game, and <code>commercial.md</code> for greenlight, launch and honest revenue math. Start here, then read the test log and the limits.</p>
+  <div class="links">
+    <a class="btn ghost" href="skills/aq3-game-studio/SKILL.md">SKILL.md</a>
+    <a class="btn ghost" href="skills/aq3-game-studio/references/aaa-craft.md">AAA craft manual</a>
+    <a class="btn ghost" href="skills/aq3-game-studio/references/commercial.md">Commercial manual</a>
+    <a class="btn ghost" href="docs/small-model-test.md">Small-model test log</a>
+    <a class="btn ghost" href="docs/with-vs-without.md">With vs without</a>
+    <a class="btn ghost" href="docs/known-limitations.md">Known limitations</a>
+    <a class="btn ghost" href="README.md">Repository readme</a>
+    <a class="btn ghost" href="examples/README.md">Examples guide</a>
+    <a class="btn ghost" href="CHANGELOG.md">Changelog</a>
   </div>
 
   <div class="note">
-    <strong>Honest note.</strong> No skill can guarantee a perfect or AAA game. These examples are small, finished slices: 2–3 minute loops, one arena or one archipelago. Audio was verified by decode and trigger counts, not by ear, and full six-night / twelve-shard runs were reached through the games' QA hooks. Details: <a href="docs/known-limitations.md">docs/known-limitations.md</a>.
+    <strong>Honest note.</strong> No skill can guarantee a perfect, AAA or profitable game. These examples are small, finished slices with 2–3 minute loops; Clockwork Knight is a cold test run by a subagent limited to the compact load order, not an actual small model, and its 3.6 → 4.0 score is the skill's own scorecard. Audio was verified by decode and trigger counts, not by ear, and no single continuous human run was played end to end. Details: <a href="docs/known-limitations.md">docs/known-limitations.md</a>.
   </div>
 
-  <footer>AQ-3 Game Studio · MIT (c) 2026 crt (crtwheel) · Three.js 0.170 (MIT) vendored locally · all example art, music and sound are AI-generated for this project.</footer>
+  <footer>AQ-3 Game Studio · MIT (c) 2026 crt (crtwheel) · Three.js 0.170 (MIT) vendored locally · all example art, music and sound are AI-generated or synthesised for this project.</footer>
 </div>
 </body>
 </html>

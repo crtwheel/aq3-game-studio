@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.1.0 — 2026-12-30
+
+Craft, commercial and small-model upgrade, driven by a cold test run of the skill.
+
+### Cold test run (weak-model simulation)
+- A builder that read only the compact load order built **Clockwork Knight** from one line: `AQ3 MAKE: a precision platformer about a tiny knight climbing a collapsing clock tower`. First pass: 12 rooms, 3 hazards, 19 assets, 4,652 code lines, 23/23 playtest checks — but an honest 3.6/5 on the skill's scorecard. Full friction log: [docs/small-model-test.md](docs/small-model-test.md).
+- After the upgrade, the same game got a second polish pass using the new craft manual: 3.6 → 4.0/5, 35/35 playtest checks, floors 5–12 cleared by real keyboard input, 58–60 fps, `studio.mjs check` PASS with 0 warnings. Published at `examples/with-aq3/clockwork-knight/`. The run was a subagent constrained to the weak-model load path — not an actual DeepSeek/Haiku-class model.
+
+### New manuals (13 → 15 references)
+- `references/aaa-craft.md` (697 lines): reference DNA (Disfigure, Fortnite, Warframe, Hades, Celeste, Vampire Survivors, Balatro, SUPERHOT, Dead Cells, Coffee Talk — principles only, no assets or IP), 9 presentation anchors A1–A9, 60-detail catalogue D01–D60 with exact timings, first/last 10 seconds, pacing ramps, the 12 weak-model musts, three-pass polish protocol P1–P3, P01–P60 checklist, `POLISH_LOG.md` template, diagnosis table, 14 copy-paste task cards.
+- `references/commercial.md` (547 lines): honest no-guarantee framing, 16-point greenlight score, 8 market-tested niches, commercial package, Steam/itch checklists, wishlists and launch timing, short-form clip engine, cosmetic monetisation, transparent revenue math, `AQ3 SELL` playbook, 14-day calendar, `MARKETING.md` template, legal/AI-disclosure notes.
+
+### Skill changes (from the test's struggle log)
+- **Platformer starter:** `studio.mjs new <dir> --platformer` + `templates/project-platformer/` (12 demo rooms, jump/air-dash physics from the game-feel preset, crumble plates, lifts, shards, ranks, results ritual, hints, 14 cues, test hook). "platformer / side view / jump" now routes here instead of a top-down arena. Softened "do not rewrite" to "keep the architecture"; added a starter-selection table and a starter-strings checklist to `2d-web-playbook.md`.
+- **CLI v1.1:** `check` is id-aware for manifest-id assets (19 false warnings gone), reads the scorecard from `QA_REPORT.md` (fails below 4.0 or any criterion below 3), warns `POLISH_LOG`/`STARTER_TEXT`, adds `--wip` (open gates, doc tokens and scorecard gaps warn while building) and `--json`; `new` prints the absolute CLI path and uses a starter's own README when present; `doctor` checks for a local Chromium.
+- **Templates:** QA_REPORT has a Scorecard table + average line + `--wip` contract; GAME_DESIGN verbs are generic and point at the game-feel presets; commands use `node <skill-dir>/scripts/studio.mjs`; new `POLISH_LOG.md` and `MARKETING.md`; STORE_PAGE gains a commercial check; README lists the new docs.
+- **Starters:** storage keys tokenized to `aq3.{{SLUG}}.*`, titles tokenized to `{{TITLE}}`, `backdrop-filter: blur` and the giant stage shadow removed from the 2D starter (measured 32–56 → 54–60 fps in the test run), 3D command text fixed.
+- **Audio fallback shipped:** `scripts/audio_synth.py` (numpy + ffmpeg) writes 14–20 original cues with seamless loops (`--set platformer|action|all`, `--out`), labelled "synthesized"; documented in department-map, audio-direction, playbooks and weak-model protocol.
+- **game-feel.md:** precision-platformer preset (jump 280 / rise 950 ×0.8 / fall 1350, 50 px up / 96 px across, buffer, coyote, dash, respawn), 20%-margin level-geometry rule, moving-lift collision pitfall, platformer checklist, two symptom rows.
+- **qa-gates.md:** browser-QA troubleshooting (hosted preview 403, blocked localhost, Playwright + sysroot libs + fonts), scorecard contract, sign-off requires the three-pass protocol + commercial check; `pipeline.md`, `weak-model-protocol.md`, `playbooks.md` (`AQ3 SELL`, polish rewrite) and `department-map.md` (media_prep flags fixed to positional input `-o`, despill pre-pass, dither note, image/sound caps) updated to match.
+- **SKILL.md:** craft + commercial wiring, `AQ3 SELL`, 12 polish musts, fallback list, expanded reference index.
+
+### Examples and docs
+- Added `examples/with-aq3/clockwork-knight/` (the test game, v1.1.0) and `docs/small-model-test.md` (raw struggle log + after-pass notes).
+- Hub (`index.html`) and README updated; `docs/known-limitations.md` extended.
+
+### Not verified
+- Audio by ear; hardware GPU, Firefox, Safari, physical touch/gamepad; a single continuous 12-floor human run of Clockwork Knight; the platformer starter was smoke-tested (boot, real move + jump, 0 console errors) but not played to its bell. The weak-model run used a subagent limited to the compact load order, not an actual small model. Revenue is never guaranteed.
+
 ## 1.0.0 — 2026-12-29
 
 First public release of **AQ-3 Game Studio**, a complete game-development skill for coding agents.

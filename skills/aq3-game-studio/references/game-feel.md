@@ -39,6 +39,29 @@ Start with these. Change one value at a time and write the change in `studio/QA_
 | Jump apex hold | 0.12 s | 0.08–0.18 | lower gravity while jump is held |
 | Fall gravity | 1.4× rise gravity | 1.2–1.8 | the classic "fast fall" feel |
 
+### Precision platformer preset (480×270 logical, 60 Hz)
+
+Use these values for side-view single-screen platformers (the `--platformer` starter ships with them in `CFG`). A full jump rises about 50 px and crosses about 96 px at 150 px/s — enough for steps 28–32 px high and gaps 56–72 px wide with a 20% safety margin.
+
+| Parameter | Default | Notes |
+| --- | --- | --- |
+| Run speed | 150 px/s | ground accel 1400 px/s² (full speed in ~0.1 s), friction 12 /s |
+| Air control | 0.7× ground | air drag 1.1 /s; never let air speed exceed 1.5× run speed |
+| Jump velocity | 280 px/s | applied on press |
+| Rise gravity | 950 px/s² | ×0.8 while jump is held (variable height, up to 0.22 s hold) |
+| Fall gravity | 1350 px/s² | max fall speed 380 px/s |
+| Early release cut | −140 px/s on vy | a tap gives a hop of ~12 px |
+| Jump height | ≈ 50 px full, ≈ 12 px tap | measure min y in a scripted jump |
+| Airtime | ≈ 0.59 s at full jump | horizontal reach ≈ 96 px at 150 px/s |
+| Jump buffer | 120 ms | a press this long before landing still jumps |
+| Coyote time | 100 ms | late jump after leaving a ledge |
+| Dash | 320 px/s × 0.16 s | one air dash per jump, refilled on landing, cooldown 0.35 s, i-frames 0.16 s + 0.06 s grace |
+| Crumble platform | 0.55 s shake before it falls | shake + colour flash + creak sound, then 2.5 s respawn |
+| Respawn | 0.4 s | i-frames 0.8 s on return; no time penalty beyond the run clock |
+| Hitboxes | hazard 80% / player 70% of the drawn sprite | lethal edges stay readable |
+
+**Level geometry rule — no frame-perfect jumps.** Every required jump must be possible from a standing start with at least 20% margin: max gap ≤ 0.8 × horizontal reach (≤ 76 px), max step ≤ 0.8 × jump height (≤ 40 px). Crumble plates are 68–76 px wide; lifts 60 px or wider. Never require the dash on the critical path unless the room is a "test" room and the dash was taught at least two rooms earlier. When a lift rises under the player, resolve X collision only for surfaces below the feet (a 1 px rise is not a wall) — this bug is easy to ship and only appears on moving-platform rooms. Verify every room with a scripted real-input run (load the room, then press the real keys through it); a room that only loads is not proven.
+
 ### Combat, feedback and camera
 
 | Parameter | Default | Range | Notes |
@@ -170,6 +193,9 @@ If sprites are animated procedurally (bob, lean, squash, rotate, trail), limit l
 | Death is confusing | no moment of cause | 0.35 s death pause, clear impact flash, show "what hit you" in results |
 | Dodge roll spammed forever | no cost, full i-frames | cooldown 0.45 s, i-frames 0.14 s of 0.18 s roll, recovery vulnerable |
 | UI feels laggy | delayed state updates | update HUD on the same frame as the event, 120 ms tween at most |
+| Platformer jump feels floaty or too short | gravity/jump guessed per game, no fall ratio | copy the Precision platformer preset; rise 950, fall 1350, hold ×0.8, measure 50 px up / 96 px across |
+| Player is pushed or ejected by a rising lift | X collision treats the lift's 1 px rise as a wall | while standing on a mover, skip X resolution for surfaces at or just above the feet |
+| Room needs frame-perfect jumps | gaps/steps at the limit of the jump arc | widen plates to 68–76 px, keep gaps ≤ 76 px and steps ≤ 40 px (20% margin), keep air drag 1.1 |
 | Frame drops in busy waves | allocations per frame | object pools for bullets/particles, cap particles at 300, pre-render sprites |
 
 ## 10. Checklists
@@ -187,6 +213,17 @@ If sprites are animated procedurally (bob, lean, squash, rotate, trail), limit l
 - [ ] Player can die, restart and be back in control in under 1.5 s.
 - [ ] Wave 1 is survived by a first-time player with zero or one death.
 
+### Precision platformer
+
+- [ ] Full jump ≈ 50 px up / ≈ 96 px across; a tap gives ≈ 12 px; both measured in a scripted run.
+- [ ] Jump buffer 120 ms and coyote 100 ms work from real key presses.
+- [ ] Every required gap ≤ 76 px and every required step ≤ 40 px (20% margin); no frame-perfect jump exists.
+- [ ] Air dash: one per jump, refilled on landing, i-frames pass a hazard, HUD shows when it is ready.
+- [ ] Crumbling platforms shake, flash and creak for 0.55 s before falling; they reset on respawn.
+- [ ] Moving platforms never push or eject the player when they rise (skip X collision for surfaces at the feet).
+- [ ] Death → respawn → control in ≤ 0.6 s; hitboxes are 80% (hazard) and 70% (player).
+- [ ] Every room was cleared by a scripted real-input run, not only loaded with a warp.
+
 ### 3D flight, driving and platforming
 
 - [ ] Craft banks into turns; camera lags smoothly behind and looks ahead of velocity.
@@ -201,6 +238,7 @@ If sprites are animated procedurally (bob, lean, squash, rotate, trail), limit l
 ## 11. Done when
 
 - [ ] Every player verb and every enemy attack has a completed feedback card.
+- [ ] Platformers: the Precision platformer preset is in `CFG`, jump height and reach were measured, and every room was cleared by a scripted real-input run.
 - [ ] All feel constants live in `TUNING`; no magic numbers in gameplay files.
 - [ ] The scripted playtest passes after the last tuning change; reaction latency is under 100 ms.
 - [ ] The symptom table was checked against a real playtest; the top three issues were fixed and retested.

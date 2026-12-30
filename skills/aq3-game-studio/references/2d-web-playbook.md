@@ -1,12 +1,22 @@
 # 2D Web Playbook — Canvas 2D games that ship
 
-**Use when:** you build or extend a 2D browser game with the AQ-3 starter (`node scripts/studio.mjs new <dir> --2d`), or when a 2D game needs architecture, input, rendering, audio or a verification pass.
+**Use when:** you build or extend a 2D browser game with the AQ-3 starter (`node <skill-dir>/scripts/studio.mjs new <dir> --2d`, or `--platformer` for a side-view precision platformer), or when a 2D game needs architecture, input, rendering, audio or a verification pass.
 
 **Pairs with:** [SKILL.md](../SKILL.md), [game-feel.md](game-feel.md), [art-direction.md](art-direction.md), [ui-ux.md](ui-ux.md), [audio-direction.md](audio-direction.md), [qa-gates.md](qa-gates.md), [playbooks.md](playbooks.md).
 
 ## 0. The starter you extend
 
-`studio.mjs new <dir> --2d` writes a working game that boots, plays, pauses, restarts and answers `window.__aq3`. **Extend it. Do not rewrite it.** A rewrite burns context, breaks the test hook and re-opens bugs the starter already solved.
+`studio.mjs new <dir> --2d` writes a working top-down arena game and `studio.mjs new <dir> --platformer` writes a working side-view single-screen platformer (12 demo rooms, jump + air dash, hazards, results ritual, hints, 14 cues). Both boot, play, pause, restart and answer `window.__aq3`. **Extend the starter — do not rewrite it.** Keep the architecture: boot, fixed loop, input actions, assets loader, audio buses, UI plumbing, results ritual and the test hook. A rewrite burns context, breaks the test hook and re-opens bugs the starter already solved.
+
+Pick the starter by camera and genre; do not convert one into the other:
+
+| Your game | Command | Starter demo | Logic lives in |
+| --- | --- | --- | --- |
+| Top-down arena, twin-stick, catch, maze, tower defense | `new <dir> --2d` | "Star Gather": move, pulse, gather 8 stars in 40 s | `src/main.js` (arena, orbs, pulse) |
+| Side-view platformer (jump, dash, rooms, hazards) | `new <dir> --platformer` | "Clockwork Knight": 12 single-screen rooms, jump + air dash, saws/hands/spikes, crumble plates, lifts, shards, 4 ranks | `src/main.js` `CFG` + `ROOMS` |
+| 3D flight, driving, collectathon | `new <dir> --3d` then `add three <dir>` | "Sun Skiff" glider | `src/main.js` |
+
+**Starter strings to replace** (a shipped game must not keep demo text; `studio.mjs check` warns `STARTER_TEXT`): in the 2D starter grep for `Star Gather`, `AQ-3 starter`, `lantern`, `pulse`, `eight fallen stars`, `Waking the lantern` in `index.html`, `src/ui.js`, `src/main.js`, `styles.css`; in the platformer starter grep for the demo room names in `ROOMS`, `clock`, `knight`, `bell` and the manifest `prompt`/`notes`; in the 3D starter grep for `Sun Skiff`, `AQ-3 starter`, `skiff`. Replace the `<title>`, meta description, `aria-label`, boot text, title, tagline, how-to cards, credits line and `TASK_BOARD` copy — then re-run the grep until it is clean.
 
 | File | Role | You normally… |
 |---|---|---|
@@ -84,7 +94,7 @@ boot → title → howto → play ⇄ (pause → settings | howto) → results(w
 | `settings` | unchanged | Master / Music / SFX sliders, Screen shake, Reduced motion, High contrast (if built), Back | changes apply live, persist to localStorage |
 | `results` | frozen or slow-mo scene | outcome title, stats, best, **Play again**, Title | restart is one input away; best score saved |
 
-Transition rule: a scene change clears transient input state, cancels pending timers, and plays one transition (short CSS fade or canvas flash). No scene may be entered twice in the same frame.
+Transition rule: a scene change clears transient input state, cancels pending timers, and plays one transition — a 250–400 ms wipe for Title → Play → Results (about 170 ms on Retry; 120 ms fade under reduced motion), 180–220 ms fade + 8 px rise for overlays. No scene may be entered twice in the same frame. Details: aaa-craft.md A4.
 
 ## 4. Assets
 
@@ -253,6 +263,8 @@ Assert: state moves through the expected scenes, `snapshot.playerX` changed, ene
 Budgets at 1440×900 on the QA machine: steady 60 fps (≥ 55 fps average, no frame > 50 ms in normal play), < 200 active entities, < 400 particles, DOM HUD updates ≤ 15/s, memory stable over 60 s.
 
 - Keep the number of canvas state changes low: batch same-style fills, avoid `filter`, avoid creating gradients or `Image` objects per frame, draw text rarely.
+- **No `backdrop-filter: blur()` on HUD clusters or modal panels, and no giant `box-shadow` on the stage.** In software-rendered and low-end browsers this alone cost 20+ fps in a real test (32–56 → 54–60 fps after removal). Use a more opaque `rgba()` background and a 1 px border instead; measure the frame rate after adding any CSS effect.
+- Full-screen grain or vignette is one static pre-rendered pattern; never a per-frame canvas blur filter.
 - A 60 s leak test: start a run, hold movement + fire for 60 s via the hook, read `performance.memory.usedJSHeapSize` at 10 s and 60 s (Chromium); growth > 15 MB or entity/particle counts climbing without bound = fail. Also check `enemies.length` returns to 0 between waves.
 - If the game has a soft body or particle sim, cap it; never let a wave leave orphaned objects on the field.
 
@@ -275,7 +287,7 @@ Budgets at 1440×900 on the QA machine: steady 60 fps (≥ 55 fps average, no fr
 
 ## Done when
 
-- [ ] It runs from `node scripts/studio.mjs serve` with zero console errors at 1440×900 and 500×693.
+- [ ] It runs from `node <skill-dir>/scripts/studio.mjs serve . --port 3000` with zero console errors at 1440×900 and 500×693.
 - [ ] Scenes title → howto → play → pause → settings → results → play again all work from real input (keyboard, pointer, touch, gamepad if claimed).
 - [ ] Fixed-step loop, dt clamp, seeded randomness, no per-frame allocations in hot paths.
 - [ ] Every sprite/audio file is in `assets/manifest.json` with source and license; no external URLs.
@@ -283,4 +295,4 @@ Budgets at 1440×900 on the QA machine: steady 60 fps (≥ 55 fps average, no fr
 - [ ] Settings and best score persist across reload; corrupt storage does not crash the boot.
 - [ ] `window.__aq3` reflects real state and the Playwright script passes (movement, action, pause, restart, zero errors).
 - [ ] 60 s leak check shows bounded entities/particles and stable memory.
-- [ ] `node scripts/studio.mjs check` passes.
+- [ ] `node <skill-dir>/scripts/studio.mjs check .` passes (use `--wip` while gates are still open).

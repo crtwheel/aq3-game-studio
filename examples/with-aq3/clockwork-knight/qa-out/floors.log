@@ -1,0 +1,9 @@
+FLOOR 5 CLEARED in 1 attempt(s), 8.1s — ["cleared"]
+FLOOR 6 CLEARED in 1 attempt(s), 6.5s — ["cleared"]
+FLOOR 7 CLEARED in 1 attempt(s), 5.2s — ["cleared"]
+FLOOR 8 CLEARED in 1 attempt(s), 5.3s — ["cleared"]
+FLOOR 9 CLEARED in 1 attempt(s), 5.3s — ["cleared"]
+FLOOR 10 CLEARED in 1 attempt(s), 3.9s — ["cleared"]
+FLOOR 11 CLEARED in 1 attempt(s), 7.1s — ["cleared"]
+FLOOR 12 CLEARED in 1 attempt(s), 4.7s — ["cleared"]
+SUMMARY {"pass":true,"floors":["5:ok(1)","6:ok(1)","7:ok(1)","8:ok(1)","9:ok(1)","10:ok(1)","11:ok(1)","12:ok(1)"],"errors":0}
